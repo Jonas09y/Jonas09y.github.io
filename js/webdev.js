@@ -41,6 +41,24 @@ const PROJECTS = [
     }
   },
   {
+    id: "pulsebook", cat: "apps", img: "pulsebook", mock: "PulseBook Pro · Booking + CRM Live",
+    url: "demo-sistema/", demo: true,
+    title: "PulseBook Pro",
+    tags: ["Sistema en Vivo", "Firebase", "CRM & Citas", "Chart.js", "jsPDF"],
+    es: {
+      cat: "Sistema Web · Base de Datos en Vivo",
+      badge: "Demo interactivo",
+      desc: "Sistema completo 2-en-1: portal de reservas online para clientes (con bloqueo automático de horarios) + panel administrativo con CRM, gráfica de ingresos en tiempo real, catálogo editable y recibos en PDF.",
+      features: ["Portal de reservas online sincronizado en tiempo real", "Panel Admin con KPIs, filtros y CRM automático de clientes", "Catálogo de servicios editable desde el panel", "Gráficas de ingresos con Chart.js y recibos PDF con jsPDF", "Persistencia Firebase Cloud + modo Sandbox interactivo EN/ES"]
+    },
+    en: {
+      cat: "Web System · Live Database",
+      badge: "Interactive demo",
+      desc: "All-in-one live web system: customer online booking portal (with automatic slot locking) + admin dashboard with CRM, real-time revenue charts, editable service catalog, and downloadable PDF receipts.",
+      features: ["Live online booking portal synced in real time", "Admin dashboard with KPIs, filters & automatic client CRM", "Live service catalog editor reflected instantly in portal", "Chart.js revenue analytics & jsPDF downloadable receipts", "Firebase Cloud persistence + interactive EN/ES sandbox"]
+    }
+  },
+  {
     id: "kota", cat: "business", img: "kota", mock: "AURA · Lakeside Bistro & Lounge",
     title: "AURA",
     tags: ["UI / UX", "HTML", "CSS", "JavaScript", "WhatsApp", "Responsive"],

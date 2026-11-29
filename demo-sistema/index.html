@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PulseBook Pro — Sistema de Citas, CRM y Panel Admin en Vivo | Jonas Builds</title>
+  <meta name="description" content="Demo interactivo en vivo de sistema web completo con base de datos: reservas online, CRM de clientes, gráficas de ingresos y comprobantes PDF.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%234f46e5'/><text x='50' y='66' font-family='Inter,Arial' font-weight='800' font-size='44' text-anchor='middle' fill='%23ffffff'>PB</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand-group">
+        <a href="../index.html" class="back-chip" data-t="backLink">← Portafolio</a>
+        <div class="brand-mark">
+          <div class="brand-icon">PB</div>
+          <div>
+            <div class="brand-title">PulseBook Pro</div>
+            <div class="brand-sub" data-t="brandSub">Booking Online + CRM &amp; Caja</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mode-switch" role="tablist">
+        <button class="mode-btn active" id="modeBookingBtn" data-mode="booking">
+          <span>📅</span><span data-t="tabBooking">Portal de Reservas</span>
+        </button>
+        <button class="mode-btn" id="modeAdminBtn" data-mode="admin">
+          <span>📊</span><span data-t="tabAdmin">Panel Admin</span>
+          <span class="mode-badge" id="pendingCountBadge">0</span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <div class="db-pill local" id="dbStatusPill" title="Database connection status">
+          <span class="db-dot"></span>
+          <span id="dbStatusText">Conectando DB...</span>
+        </div>
+        <div class="lang-toggle">
+          <button type="button" data-lang="es" class="active">ES</button>
+          <button type="button" data-lang="en">EN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ VIEW 1: CUSTOMER BOOKING PORTAL ============ -->
+    <section id="bookingView">
+      <div class="booking-hero">
+        <div>
+          <span class="booking-hero-tag" data-t="heroTag">● Demo Interactivo en Vivo · Base de Datos Real</span>
+          <h1 data-t="heroTitle">Agenda tu cita en menos de 30 segundos</h1>
+          <p data-t="heroDesc">Prueba el sistema como cliente real: elige servicio, horario disponible y confirma. Tu reserva aparecerá al instante en el Panel Admin con recibo PDF.</p>
+        </div>
+        <div class="hero-demo-hint">
+          <strong data-t="hintTitle">💡 Pruébalo ahora:</strong>
+          <span data-t="hintBody">1. Crea una reserva aquí.<br>2. Cambia arriba a "Panel Admin" para aprobarla, cobrarla y bajar el recibo PDF.</span>
+        </div>
+      </div>
+
+      <div class="booking-grid">
+        <!-- Left column: service + time -->
+        <div class="panel-card">
+          <div class="section-step" data-t="step1">Paso 1 · Servicio</div>
+          <h2 class="panel-title" data-t="chooseSvc">Elige el servicio</h2>
+          <div class="services-grid" id="bookingServicesGrid"></div>
+
+          <div class="section-step" data-t="step2">Paso 2 · Fecha y Horario</div>
+          <h2 class="panel-title" data-t="chooseTime">Selecciona día y hora disponible</h2>
+          <div class="form-row">
+            <div class="field">
+              <label for="bkDate" data-t="lblDate">Fecha</label>
+              <input type="date" id="bkDate">
+            </div>
+            <div class="field">
+              <label for="bkStaff" data-t="lblStaff">Especialista</label>
+              <select id="bkStaff">
+                <option value="Dra. Camila Vega">Dra. Camila Vega</option>
+                <option value="Carlos Méndez">Carlos Méndez</option>
+                <option value="Sofia Navarro">Sofia Navarro</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field" style="margin-bottom:0">
+            <label data-t="lblSlot">Horarios disponibles (los ocupados se bloquean automático)</label>
+            <div class="slots-grid" id="slotsGrid"></div>
+          </div>
+        </div>
+
+        <!-- Right column: customer form + summary -->
+        <div class="panel-card">
+          <div class="section-step" data-t="step3">Paso 3 · Tus Datos</div>
+          <h2 class="panel-title" data-t="yourInfo">Confirmación de cita</h2>
+
+          <form id="bookingForm">
+            <div class="field">
+              <label for="bkName" data-t="lblName">Nombre completo</label>
+              <input type="text" id="bkName" required placeholder="Ej. Valeria Morales">
+            </div>
+            <div class="field">
+              <label for="bkPhone" data-t="lblPhone">WhatsApp / Teléfono</label>
+              <input type="tel" id="bkPhone" required placeholder="Ej. +504 9988-7766">
+            </div>
+            <div class="field">
+              <label for="bkNotes" data-t="lblNotes">Notas adicionales (opcional)</label>
+              <textarea id="bkNotes" rows="2" placeholder="Preferencias o detalles..."></textarea>
+            </div>
+
+            <div class="summary-box">
+              <div class="summary-line">
+                <span data-t="sumSvc">Servicio:</span>
+                <strong id="sumSvcName">—</strong>
+              </div>
+              <div class="summary-line">
+                <span data-t="sumWhen">Fecha y hora:</span>
+                <strong id="sumWhenVal">—</strong>
+              </div>
+              <div class="summary-line">
+                <span data-t="sumStaff">Especialista:</span>
+                <strong id="sumStaffVal">—</strong>
+              </div>
+              <div class="summary-line total">
+                <span data-t="sumTotal">Total estimado:</span>
+                <span id="sumTotalVal">$0</span>
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-block" data-t="btnConfirmBooking">Confirmar Reserva ahora ✓</button>
+          </form>
+
+          <div id="bookingConfirmCard" class="confirm-card hidden">
+            <h3>✅ <span data-t="confTitle">¡Reserva registrada!</span> <span id="confCode" class="code-tag"></span></h3>
+            <p data-t="confDesc">Ya está guardada en la base de datos. Puedes abrir el Panel Admin arriba para gestionarla al instante.</p>
+            <div class="confirm-actions">
+              <button type="button" class="btn btn-dark btn-sm" id="confPdfBtn" data-t="btnPdf">📄 Descargar Comprobante PDF</button>
+              <button type="button" class="btn btn-primary btn-sm" id="goAdminAfterBookBtn" data-t="btnGoAdmin">Ver en Panel Admin →</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 2: ADMIN CRM & OPERATIONS PANEL ============ -->
+    <section id="adminView" class="hidden">
+      <div class="admin-header">
+        <div>
+          <h1 data-t="admTitle">Panel de Administración &amp; CRM</h1>
+          <p data-t="admSub">Control de citas, clientes frecuentes, caja diaria y catálogo sincronizado con el portal público.</p>
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="openNewOrderBtn" data-t="btnNewOrder">+ Nueva Cita / Orden</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetDemoBtn" data-t="btnReset">↻ Restaurar Datos Demo</button>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-t="kpiRevLbl">Ingresos Cobrados</span><span>💵</span></div>
+          <div class="kpi-val" id="kpiRevenue">$0</div>
+          <div class="kpi-sub" id="kpiRevSub">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-t="kpiPendLbl">Citas Pendientes</span><span>⏳</span></div>
+          <div class="kpi-val" id="kpiPending">0</div>
+          <div class="kpi-sub" style="color:var(--amber)" data-t="kpiPendSub">Por confirmar o atender</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-t="kpiCompLbl">Servicios Completados</span><span>✅</span></div>
+          <div class="kpi-val" id="kpiCompleted">0</div>
+          <div class="kpi-sub" id="kpiAvgTicket">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span data-t="kpiCliLbl">Clientes en CRM</span><span>👥</span></div>
+          <div class="kpi-val" id="kpiClients">0</div>
+          <div class="kpi-sub" style="color:var(--blue)" data-t="kpiCliSub">Historial automático</div>
+        </div>
+      </div>
+
+      <!-- Admin Subtabs -->
+      <div class="admin-tabs">
+        <button type="button" class="admin-tab active" data-admtab="orders" data-t="admTabOrders">📋 Agenda &amp; Órdenes</button>
+        <button type="button" class="admin-tab" data-admtab="clients" data-t="admTabClients">👥 Clientes (CRM)</button>
+        <button type="button" class="admin-tab" data-admtab="services" data-t="admTabServices">⚙️ Servicios &amp; Gráficas</button>
+      </div>
+
+      <!-- Subtab 1: Orders -->
+      <div id="admTabOrders">
+        <div class="toolbar">
+          <input type="search" class="search-input" id="ordersSearch" placeholder="Buscar cliente, teléfono o código...">
+          <div class="filter-pills" id="statusFilterPills">
+            <button type="button" class="filter-pill active" data-status="all" data-t="fltAll">Todos</button>
+            <button type="button" class="filter-pill" data-status="pending" data-t="stPending">Pendiente</button>
+            <button type="button" class="filter-pill" data-status="confirmed" data-t="stConfirmed">Confirmada</button>
+            <button type="button" class="filter-pill" data-status="completed" data-t="stCompleted">Completada</button>
+            <button type="button" class="filter-pill" data-status="cancelled" data-t="stCancelled">Cancelada</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-t="thCode">Código</th>
+                <th data-t="thClient">Cliente</th>
+                <th data-t="thService">Servicio</th>
+                <th data-t="thDate">Fecha / Hora</th>
+                <th data-t="thAmount">Monto</th>
+                <th data-t="thStatus">Estado</th>
+                <th data-t="thActions">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="ordersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtab 2: CRM Clients -->
+      <div id="admTabClients" class="hidden">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th data-t="thClient">Cliente</th>
+                <th data-t="thPhone">Teléfono / WhatsApp</th>
+                <th data-t="thVisits">Visitas</th>
+                <th data-t="thLastSvc">Último Servicio</th>
+                <th data-t="thSpent">Total Facturado</th>
+                <th data-t="thContact">Contacto</th>
+              </tr>
+            </thead>
+            <tbody id="clientsTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Subtab 3: Services Editor & Analytics -->
+      <div id="admTabServices" class="hidden">
+        <div class="analytics-grid">
+          <div class="panel-card">
+            <h3 class="panel-title" data-t="chartTitle">Ingresos por Servicio (Tiempo Real)</h3>
+            <div class="chart-box">
+              <canvas id="revenueChart"></canvas>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px">
+              <h3 class="panel-title" style="margin:0" data-t="svcMgrTitle">Catálogo Vivo (se refleja en Portal)</h3>
+            </div>
+            <form id="addServiceForm" class="form-row" style="margin-bottom:16px">
+              <input type="text" id="newSvcName" required placeholder="Nuevo servicio (ej. Limpieza Facial)" style="padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;font-size:13px">
+              <div style="display:flex;gap:8px">
+                <input type="number" id="newSvcPrice" required min="5" placeholder="$" style="width:90px;padding:9px 10px;border:1px solid var(--line-strong);border-radius:8px;font-size:13px">
+                <input type="number" id="newSvcDur" required min="10" value="45" placeholder="min" style="width:76px;padding:9px 10px;border:1px solid var(--line-strong);border-radius:8px;font-size:13px">
+                <button type="submit" class="btn btn-primary btn-sm" data-t="btnAddSvc">+ Agregar</button>
+              </div>
+            </form>
+            <div id="adminServicesList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom CTA Bar -->
+    <div class="demo-cta-bar">
+      <div>
+        <h4 data-t="ctaTitle">¿Quieres un sistema así adaptado a tu clínica, taller, spa o negocio?</h4>
+        <p data-t="ctaSub">Incluye reservas online, base de datos en la nube, recibos PDF, notificaciones a WhatsApp y dominio propio.</p>
+      </div>
+      <a href="https://wa.me/50496831034?text=Hola%20Jonas%2C%20prob%C3%A9%20el%20demo%20de%20PulseBook%20Pro%20y%20quiero%20cotizar%20un%20sistema%20similar%20para%20mi%20negocio" target="_blank" rel="noopener" class="btn btn-whatsapp" data-t="ctaBtn">Cotizar sistema similar ↗</a>
+    </div>
+  </main>
+
+  <!-- Modal: Quick New Order -->
+  <div class="modal-backdrop hidden" id="newOrderModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 data-t="modalOrderTitle">Registrar Cita / Orden Manual</h3>
+        <button type="button" class="modal-close" id="closeOrderModalBtn">✕</button>
+      </div>
+      <form id="manualOrderForm">
+        <div class="field">
+          <label for="mName" data-t="lblName">Nombre completo</label>
+          <input type="text" id="mName" required>
+        </div>
+        <div class="field">
+          <label for="mPhone" data-t="lblPhone">WhatsApp / Teléfono</label>
+          <input type="tel" id="mPhone" required>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="mService" data-t="thService">Servicio</label>
+            <select id="mService"></select>
+          </div>
+          <div class="field">
+            <label for="mStatus" data-t="thStatus">Estado inicial</label>
+            <select id="mStatus">
+              <option value="confirmed">Confirmada</option>
+              <option value="pending">Pendiente</option>
+              <option value="completed">Completada (Cobrada)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field">
+            <label for="mDate" data-t="lblDate">Fecha</label>
+            <input type="date" id="mDate" required>
+          </div>
+          <div class="field">
+            <label for="mTime" data-t="lblTime">Hora</label>
+            <select id="mTime"></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" data-t="btnSaveOrder">Guardar en Base de Datos</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="../js/firebase-config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
