@@ -1,349 +1,356 @@
 /* ==========================================================
    Jonas Builds — Web Design portfolio logic
-   Prototipos y conceptos de diseño visual (UI/UX)
    ========================================================== */
+
+// Optional: Paste your free Web3Forms access key (https://web3forms.com)
+// to receive quote form submissions directly in contact@jonasbuilds.me without opening an email client.
+const WEB3FORMS_KEY = "";
+const CONTACT_EMAIL = "contact@jonasbuilds.me";
+const WA_NUMBER = "50496831034";
 
 const PROJECTS = [
   {
-    id: "santa-emilia", cat: "business", img: "santa-emilia", mock: "montanasantaemilia.com",
+    id: "santa-emilia", cat: "business", img: "santa-emilia",
     url: "https://montanasantaemilia.com/", live: true,
     title: "Montaña Santa Emilia",
-    tags: ["Sitio en Vivo", "Turismo", "SEO Local", "WhatsApp", "Responsive"],
     es: {
+      mock: "montanasantaemilia.com · En vivo",
       cat: "Turismo · Sitio en Vivo",
       badge: "En vivo",
+      tags: ["Sitio en Vivo", "Turismo", "SEO Local", "WhatsApp", "Responsive"],
       desc: "Sitio web oficial en producción para reserva natural y destino ecoturístico de +200 hectáreas en Danlí, Honduras. Piscina, laguna con botes, cascada, galería real, horario en vivo y WhatsApp directo.",
       features: ["Sitio activo en montanasantaemilia.com", "SEO local y datos estructurados de Google (JSON-LD)", "Experiencias, ruta interactiva y galería fotográfica real", "Indicador de horario en vivo y contacto por WhatsApp", "Diseño 100% responsive para visitantes móviles"]
     },
     en: {
+      mock: "montanasantaemilia.com · Live",
       cat: "Tourism · Live Website",
       badge: "Live site",
+      tags: ["Live Site", "Tourism", "Local SEO", "WhatsApp", "Responsive"],
       desc: "Official production website for a 200+ hectare eco-tourism mountain reserve in Danlí, Honduras. Mountain pool, boat lagoon, waterfall, real photography, live hours indicator, and direct WhatsApp.",
       features: ["Live production site at montanasantaemilia.com", "Local SEO & Google structured data (JSON-LD)", "Experiences, route guide & real photo gallery", "Live opening hours indicator & one-tap WhatsApp", "100% mobile-first design for travelers"]
     }
   },
   {
-    id: "vibella", cat: "business", img: "vibella", mock: "Vibella Aesthetics · MedSpa Norwalk, CT",
+    id: "vibella", cat: "business", img: "vibella",
     url: "demo-vibella/", demo: true,
     title: "Vibella Aesthetics",
-    tags: ["MedSpa", "Bilingüe EN/ES", "Antes / Después", "Cherry Pay", "Responsive"],
     es: {
+      mock: "Vibella Aesthetics · MedSpa Norwalk, CT",
       cat: "Clínica Estética · MedSpa",
       badge: "Demo interactivo",
+      tags: ["MedSpa", "Bilingüe EN/ES", "Antes / Después", "Cherry Pay", "Responsive"],
       desc: "Sitio web bilingüe (EN/ES) para clínica de medicina estética en Norwalk, CT. Incluye comparador interactivo Antes/Después (Botox y Microneedling), tratamientos con precios, Revision Skincare y pagos con Cherry.",
       features: ["Comparador interactivo Antes y Después (mouse y táctil)", "Cambio de idioma instantáneo Inglés / Español", "Catálogo de tratamientos médicos y precios claros", "Integración de Revision Skincare y financiamiento Cherry", "Estética editorial luminosa 100% responsive"]
     },
     en: {
+      mock: "Vibella Aesthetics · MedSpa Norwalk, CT",
       cat: "Medical Aesthetics · MedSpa",
       badge: "Interactive demo",
+      tags: ["MedSpa", "Bilingual EN/ES", "Before / After", "Cherry Pay", "Responsive"],
       desc: "Bilingual (EN/ES) website for a medical aesthetics clinic in Norwalk, CT. Features an interactive Before/After slider (Botox & Microneedling), treatments & pricing, Revision Skincare, and Cherry financing.",
       features: ["Interactive Before & After slider (hover & touch)", "Instant English / Spanish language toggle", "Medical treatments showcase with clear pricing", "Revision Skincare shop & Cherry financing integration", "Luminous editorial design optimized for mobile"]
     }
   },
   {
-    id: "pulsebook", cat: "apps", img: "pulsebook", mock: "PulseBook Pro · Booking + CRM Live",
+    id: "pulsebook", cat: "apps", img: "pulsebook",
     url: "demo-sistema/", demo: true,
     title: "PulseBook Pro",
-    tags: ["Sistema en Vivo", "Firebase", "CRM & Citas", "Chart.js", "jsPDF"],
     es: {
+      mock: "PulseBook Pro · Reservas + CRM",
       cat: "Sistema Web · Base de Datos en Vivo",
       badge: "Demo interactivo",
+      tags: ["Sistema en Vivo", "Firebase", "CRM & Citas", "Chart.js", "jsPDF"],
       desc: "Sistema completo 2-en-1: portal de reservas online para clientes (con bloqueo automático de horarios) + panel administrativo con CRM, gráfica de ingresos en tiempo real, catálogo editable y recibos en PDF.",
       features: ["Portal de reservas online sincronizado en tiempo real", "Panel Admin con KPIs, filtros y CRM automático de clientes", "Catálogo de servicios editable desde el panel", "Gráficas de ingresos con Chart.js y recibos PDF con jsPDF", "Persistencia Firebase Cloud + modo Sandbox interactivo EN/ES"]
     },
     en: {
+      mock: "PulseBook Pro · Booking + CRM Live",
       cat: "Web System · Live Database",
       badge: "Interactive demo",
+      tags: ["Live System", "Firebase", "CRM & Booking", "Chart.js", "jsPDF"],
       desc: "All-in-one live web system: customer online booking portal (with automatic slot locking) + admin dashboard with CRM, real-time revenue charts, editable service catalog, and downloadable PDF receipts.",
       features: ["Live online booking portal synced in real time", "Admin dashboard with KPIs, filters & automatic client CRM", "Live service catalog editor reflected instantly in portal", "Chart.js revenue analytics & jsPDF downloadable receipts", "Firebase Cloud persistence + interactive EN/ES sandbox"]
     }
   },
   {
-    id: "kota", cat: "business", img: "kota", mock: "AURA · Lakeside Bistro & Lounge",
+    id: "kota", cat: "business", img: "kota",
     title: "AURA",
-    tags: ["UI / UX", "HTML", "CSS", "JavaScript", "WhatsApp", "Responsive"],
     es: {
+      mock: "AURA · Lakeside Bistro & Lounge",
       cat: "Restaurante · Café · Lounge",
       badge: "Concepto UI",
+      tags: ["UI / UX", "HTML", "CSS", "JavaScript", "WhatsApp", "Responsive"],
       desc: "Prototipo visual para un restaurante y bistro frente al lago con menú digital por categorías, coctelería de autor, galería y botón de reservas por WhatsApp.",
       features: ["Menú digital interactivo por categorías", "Botón directo de WhatsApp para reservas", "Galería de coctelería y sección 'Nosotros'", "Ubicaciones con mapa interactivo", "Diseño responsive adaptado a celular y computadora"]
     },
     en: {
+      mock: "AURA · Lakeside Bistro & Lounge",
       cat: "Restaurant · Café · Lounge",
       badge: "UI Concept",
+      tags: ["UI / UX", "HTML", "CSS", "JavaScript", "WhatsApp", "Responsive"],
       desc: "Visual prototype for a modern lakeside restaurant & bistro with a categorized digital menu, signature drinks gallery, and direct WhatsApp reservations.",
       features: ["Interactive digital menu by category", "Direct WhatsApp reservation button", "Cocktails gallery and 'About us' section", "Locations with interactive map", "Responsive design for mobile and desktop"]
     }
   },
   {
-    id: "la-naturaleza", cat: "business", img: "la-naturaleza", mock: "MonteVerde · Eco-Resort & Spa",
+    id: "la-naturaleza", cat: "business", img: "la-naturaleza",
     title: "Reserva MonteVerde",
-    tags: ["UI / UX", "HTML", "CSS", "JavaScript", "Turismo"],
     es: {
+      mock: "MonteVerde · Eco-Resort & Spa",
       cat: "Turismo · Eco-Resort",
       badge: "Concepto Web",
+      tags: ["UI / UX", "HTML", "CSS", "JavaScript", "Turismo"],
       desc: "Concepto de sitio para un eco-resort boutique y centro de eventos con catálogo de cabañas, restaurante de montaña y senderos al aire libre.",
       features: ["Catálogo de cabañas y hospedaje", "Menú digital del restaurante", "Centro de convenciones y retiros", "Llamada directa y reservas rápidas", "Estructura pensada para visitantes móviles"]
     },
     en: {
+      mock: "MonteVerde · Eco-Resort & Spa",
       cat: "Tourism · Eco-Resort",
       badge: "Web Concept",
+      tags: ["UI / UX", "HTML", "CSS", "JavaScript", "Tourism"],
       desc: "Website concept for a boutique eco-resort featuring cabin catalogs, mountain dining, conference facilities, and outdoor trails.",
       features: ["Cabin and lodging showcase", "Restaurant digital menu", "Conferences and retreats section", "Quick call and direct contact", "Designed for mobile visitors"]
     }
   },
   {
-    id: "campus", cat: "apps", img: "campus", mock: "Nova Academy · Campus Virtual",
+    id: "campus", cat: "apps", img: "campus",
     title: "Nova International Academy",
-    tags: ["UI / UX", "HTML", "CSS", "JavaScript", "Educación"],
     es: {
+      mock: "Nova Academy · Campus Virtual",
       cat: "Educación · Plataforma Virtual",
       badge: "Prototipo Plataforma",
+      tags: ["UI / UX", "HTML", "CSS", "JavaScript", "Educación"],
       desc: "Diseño de plataforma educativa para academia internacional bilingüe, con portales dedicados para alumnos, docentes y padres de familia.",
       features: ["Portales visuales para alumnos, docentes y padres", "Presentación de funcionalidades académicas", "Mockup del panel interactivo del estudiante", "Formulario de admisiones y contacto", "Paleta institucional y tipografía cuidada"]
     },
     en: {
+      mock: "Nova Academy · Virtual Campus",
       cat: "Education · Virtual Campus",
       badge: "Platform Prototype",
+      tags: ["UI / UX", "HTML", "CSS", "JavaScript", "Education"],
       desc: "Educational platform design for an international bilingual academy with dedicated portals for students, teachers, and parents.",
       features: ["Visual portals for students, teachers, and parents", "Academic features and benefits overview", "Interactive student dashboard mockup", "Admissions and info request form", "Institutional color palette and clean typography"]
     }
   },
   {
-    id: "carwash", cat: "apps", img: "carwash", mock: "AutoShine Pro · Sistema Demo",
+    id: "carwash", cat: "apps", img: "carwash",
     title: "AutoShine Pro",
-    tags: ["UI / UX", "Dashboard", "Chart.js", "jsPDF", "Firebase"],
     es: {
+      mock: "AutoShine Pro · Sistema Demo",
       cat: "Sistema de gestión & Detailing",
       badge: "Prototipo Sistema",
+      tags: ["UI / UX", "Dashboard", "Chart.js", "jsPDF", "Firebase"],
       desc: "Prototipo de panel administrativo para control de centro de car wash y detailing: servicios, registro de clientes, métricas y reportes PDF.",
       features: ["Pantalla de acceso seguro", "Registro de servicios y clientes", "Módulo de ingresos y flujo de caja", "Gráficas de rendimiento con Chart.js", "Generación de comprobantes en PDF", "Estructura para base de datos en tiempo real"]
     },
     en: {
-      cat: "Management system & Detailing",
+      mock: "AutoShine Pro · System Demo",
+      cat: "Management System & Detailing",
       badge: "System Prototype",
+      tags: ["UI / UX", "Dashboard", "Chart.js", "jsPDF", "Firebase"],
       desc: "Admin dashboard prototype for auto detailing & car wash management: services, client log, metrics, and PDF receipts.",
       features: ["Secure login screen layout", "Service and client registry", "Income and cash flow module", "Performance charts with Chart.js", "PDF receipt generation", "Real-time database architecture"]
     }
   },
   {
-    id: "gympanel", cat: "apps", img: "gympanel", mock: "GymPanel Pro · Panel Demo",
+    id: "gympanel", cat: "apps", img: "gympanel",
     title: "GymPanel Pro",
-    tags: ["React", "UI Design", "Dashboard", "Glassmorphism"],
     es: {
+      mock: "GymPanel Pro · Panel Demo",
       cat: "Panel administrativo",
       badge: "Diseño UI",
+      tags: ["React", "UI Design", "Dashboard", "Glassmorphism"],
       desc: "Panel administrativo diseñado para gimnasios con módulo de cobro rápido, control visual de membresías y métricas diarias.",
       features: ["Módulo de cobro rápido por planes y descuentos", "Semáforo visual de membresías (al día / por vencer / vencido)", "Buscador ágil de clientes", "Métricas de ingresos y miembros activos", "Estilo moderno con interfaz limpia y fluida"]
     },
     en: {
-      cat: "Admin dashboard",
+      mock: "GymPanel Pro · Dashboard Demo",
+      cat: "Admin Dashboard",
       badge: "UI Design",
+      tags: ["React", "UI Design", "Dashboard", "Glassmorphism"],
       desc: "Admin dashboard crafted for gyms featuring quick checkout, visual membership status, and daily metrics.",
       features: ["Quick checkout with plans and discounts", "Visual membership status (active / expiring / expired)", "Fast client search", "Revenue and active member metrics", "Modern, clean, fluid interface"]
     }
   },
   {
-    id: "snaplist", cat: "apps", img: "snaplist", mock: "SnapList · App Móvil Demo", phone: true,
+    id: "snaplist", cat: "apps", img: "snaplist", phone: true,
     title: "SnapList",
-    tags: ["App Móvil", "PWA", "IA / AI", "Gemini", "UI/UX"],
     es: {
+      mock: "SnapList · App Móvil Demo",
       cat: "App móvil · IA",
       badge: "Concepto App",
+      tags: ["App Móvil", "PWA", "IA / AI", "Gemini", "UI/UX"],
       desc: "Concepto de aplicación móvil para preparación de productos de Amazon: captura, recorte de fondo con IA y generación de etiquetas QR.",
       features: ["Interfaz móvil optimizada para uso en celular", "Flujo para recorte automático de fondos con IA", "Generación de textos sugeridos con IA (Gemini)", "Formato de etiquetas SKU con código QR", "Diseño pensado como Progressive Web App (PWA)"]
     },
     en: {
-      cat: "Mobile app · AI",
+      mock: "SnapList · Mobile App Demo",
+      cat: "Mobile App · AI",
       badge: "App Concept",
+      tags: ["Mobile App", "PWA", "AI", "Gemini", "UI/UX"],
       desc: "Mobile application concept for Amazon product preparation: photo capture, AI background cutout, and QR label generation.",
       features: ["Mobile-first layout optimized for one-hand use", "Flow for on-device AI background removal", "AI-assisted listing copy with Gemini", "SKU format with printable QR labels", "Engineered as an installable Progressive Web App (PWA)"]
     }
   },
   {
-    id: "applestreets", cat: "shop", img: "applestreets", mock: "Streets · Tienda Demo",
+    id: "applestreets", cat: "shop", img: "applestreets",
     title: "Streets",
-    tags: ["React", "E-commerce", "Minimal", "UI/UX"],
     es: {
+      mock: "Streets · Tienda Demo",
       cat: "Tienda online",
       badge: "Concepto Tienda",
+      tags: ["React", "E-commerce", "Minimal", "UI/UX"],
       desc: "Diseño minimalista para tienda de tecnología Apple con catálogo visual de productos, selector de categorías y carrito de compras lateral.",
       features: ["Catálogo de productos destacados y clasificados", "Carrito de compras desplegable (Sidebar Cart)", "Indicadores de estado (Nuevo / Seminuevo)", "Estética minimalista inspirada en diseño de alta gama", "Desarrollado con componentes React"]
     },
     en: {
-      cat: "Online store",
+      mock: "Streets · Store Demo",
+      cat: "Online Store",
       badge: "Store Concept",
+      tags: ["React", "E-commerce", "Minimal", "UI/UX"],
       desc: "Minimalist Apple tech store design featuring a visual product catalog, category switcher, and slide-over shopping cart.",
       features: ["Curated, categorized product catalog", "Slide-over shopping cart sidebar", "Condition tags (New / Pre-owned)", "Minimalist high-end visual aesthetic", "Built with React components"]
-    }
-  },
-  {
-    id: "darkcraft", cat: "gaming", img: "darkcraft", mock: "DarkCraft · Portal Gaming Demo",
-    title: "DarkCraft",
-    tags: ["Gaming", "HTML", "CSS", "JavaScript", "Animaciones"],
-    es: {
-      cat: "Servidor de Minecraft",
-      badge: "Concepto Gaming",
-      desc: "Landing temática para servidor de Minecraft con ambientación oscura, sección de modos de juego, mapa del mundo y tienda de rangos.",
-      features: ["Copiador de IP en un solo clic", "Muestra de modos de juego y mapa conceptual", "Diseño de tarjetas para rangos (VIP, Legend, God)", "Integración visual para comunidad de Discord", "Animaciones inmersivas y efectos visuales"]
-    },
-    en: {
-      cat: "Minecraft server",
-      badge: "Gaming Concept",
-      desc: "Dark-themed landing page concept for a Minecraft server showcasing game modes, world map, and a rank store.",
-      features: ["One-click IP copy helper", "Game modes showcase and conceptual map", "Rank tier cards (VIP, Legend, God)", "Visual Discord community integration", "Immersive dark animations and glow effects"]
-    }
-  },
-  {
-    id: "block-bloom", cat: "gaming", img: "block-bloom", mock: "Block & Bloom · Builder Demo",
-    title: "Block & Bloom",
-    tags: ["Landing", "JavaScript", "Formulario", "Diseño Lúdico"],
-    es: {
-      cat: "Builder · Creativo",
-      badge: "Concepto Landing",
-      desc: "Propuesta de landing fresca y colorida para un constructor de Minecraft, con portafolio de mapas y formulario visual para cotizaciones.",
-      features: ["Estilo visual alegre con paleta pastel", "Galería de conceptos de construcción", "Formulario guiado paso a paso para solicitudes", "Estructura preparada para conexión con bot de Discord", "Diseño totalmente adaptable a pantallas pequeñas"]
-    },
-    en: {
-      cat: "Builder · Creative",
-      badge: "Landing Concept",
-      desc: "Fresh, colorful landing page concept for a Minecraft builder, featuring a builds portfolio and guided quote request form.",
-      features: ["Friendly aesthetic with pastel palette", "Showcase of build concepts", "Step-by-step guided request form", "Designed for Discord bot hookup", "Fully responsive layout across all screen sizes"]
     }
   }
 ];
 
 const T = {
   es: {
-    navWork: "Proyectos", navServices: "Servicios", navPricing: "Precios", navProcess: "Proceso", navCta: "Cotizar",
-    heroEyebrow: "Sitios Web Reales & Prototipos a Medida",
+    pageTitle: "Jonas Builds — Diseño Web & Sistemas a Medida",
+    pageDesc: "Diseño y desarrollo de sitios web modernos y sistemas a medida para negocios locales, clínicas, turismo y servicios profesionales.",
+    navWork: "Proyectos", navServices: "Servicios", navPricing: "Soluciones", navProcess: "Proceso", navCta: "Solicitar cotización",
+    heroEyebrow: "Sitios Web Reales & Sistemas a Medida",
     heroT1: "Diseño web", heroT2: "moderno y a medida", heroT3: "para tu marca.",
-    heroLead: "Explora sitios web reales en producción, demos interactivos y prototipos a medida: páginas para negocios, clínicas, turismo, paneles y tiendas. Diseñados desde cero.",
-    heroBtn1: "Ver proyectos", heroBtn2: "Hablemos de tu idea",
-    stat1: "Proyectos en vitrina", stat2: "Descuento activo", stat3: "Landing desde", fb1: "Carga rápida", fb2: "100% responsive",
+    heroLead: "Sitios web rápidos, modernos y orientados a generar clientes para negocios locales, clínicas, turismo y servicios profesionales. Diseñados desde cero.",
+    heroBtn1: "Ver proyectos", heroBtn2: "Solicitar cotización",
+    heroMockLive: "montanasantaemilia.com · En vivo",
+    stat1: "Proyectos destacados", stat2: "Sitios bilingües", stat3: "Diseño a medida", fb1: "Carga rápida", fb2: "100% responsive",
     workLabel: "Portafolio", workTitle: "Proyectos & Diseños Seleccionados",
     workDesc: "Sitios web publicados en vivo y demos interactivos. Pasa el cursor sobre cada pantalla para recorrer la página completa o haz clic para verla en detalle.",
     featTag: "Sitio en Vivo · Ecoturismo & Reserva Natural",
     featDesc: "Sitio web oficial publicado en montanasantaemilia.com para un destino ecoturístico de más de 200 hectáreas en Danlí, Honduras. Diseñado para mostrar su piscina de montaña, laguna con botes, Cascada Contemplación, ruta interactiva y reservas por WhatsApp.",
     featL1: "Publicado y activo en montanasantaemilia.com", featL2: "SEO local con datos estructurados para Google", featL3: "Galería real, videos y guía interactiva de visita", featL4: "Horario en vivo y contacto directo por WhatsApp",
     viewDesign: "Ver diseño completo", visitLive: "Visitar sitio ↗", openDemo: "Probar demo ↗", details: "Ver detalles", quoteThis: "Cotizar diseño similar",
-    fAll: "Todos", fBusiness: "Negocios & Turismo", fApps: "Sistemas & Apps", fShop: "E-commerce", fGaming: "Gaming",
+    fAll: "Todos", fBusiness: "Negocios & Turismo", fApps: "Sistemas & Apps", fShop: "E-commerce",
     demoNote: "Este portafolio incluye tanto sitios web reales publicados en producción (marcados como «En vivo») como demos interactivos y conceptos UI/UX desarrollados para mostrar distintos estilos y soluciones.",
-    svcLabel: "Servicios", svcTitle: "¿Qué tipo de sitio necesitas?", svcDesc: "Diseño cada propuesta desde cero, adaptada a la identidad y objetivos de tu proyecto.",
-    s1t: "Landing Pages", s1d: "Página de aterrizaje atractiva para presentar tu marca, servicio o producto y captar clientes.",
-    s2t: "Restaurantes & Turismo", s2d: "Menú digital, galería, reservas, mapa y botón directo de WhatsApp.",
-    s3t: "Paneles & Dashboards", s3d: "Interfaces de administración limpias con control de clientes, métricas y reportes.",
-    s4t: "Catálogos & Tiendas", s4d: "Catálogos visuales de productos con carrito de compras y experiencia fluida.",
-    s5t: "Plataformas Educativas", s5d: "Estructuras web con portales para alumnos, profesores y padres de familia.",
-    s6t: "Webs para Servidores", s6d: "Páginas temáticas para servidores de videojuegos con rangos y comunidad de Discord.",
-    priceLabel: "Oferta Especial", priceTitle: "20% de Descuento en Todos los Planes", priceDesc: "Precios promocionales por tiempo limitado. Aplica automáticamente mencionando el código WEB20.",
-    bBadge: "🔥 OFERTA ACTIVA", bText: "20% DE DESCUENTO en todos los sitios web este mes · Código: WEB20 (Solo 2 cupos disponibles)", bBtn: "Reclamar 20% OFF ↗",
-    from: "Desde", investment: "Inversión", quote: "A cotizar", popular: "Más popular · -20%", choose: "Empezar", ask: "Pedir cotización",
-    aiBadge: "✨ Chat IA 24/7 · -20%", corpBadge: "Empresarial · -20%", from400: "Desde $400",
-    p1t: "Landing Express", p1s: "1 página moderna con botón a WhatsApp. Ideal para empezar a vender ya.",
-    p1Save: "Ahorras $20 · 20% OFF", p2Save: "Ahorras $40 · 20% OFF", p3Save: "Ahorras $60 · 20% OFF", p4Save: "Ahorras $100+ · 20% OFF",
-    p1l1: "Diseño 100% personalizado", p1l2: "Adaptada a celular y tablet", p1l3: "Botón directo a WhatsApp", p1l4: "Carga ultra rápida (< 1s)", p1l5: "SEO básico y puesta en marcha",
-    p1btn: "Aprovechar por $80",
-    p2t: "Negocio / Menú Pro", p2s: "Sitio multi-sección para restaurantes, clínicas y comercios locales.",
-    p2l1: "Todo lo de Landing Express", p2l2: "Menú digital o catálogo", p2l3: "Galería, mapa y horarios", p2l4: "Búsqueda local en Google", p2l5: "Animaciones e interacciones",
-    p2btn: "Pedir con 20% OFF",
-    p3t: "Web con Chatbot IA", p3s: "Atención 24/7 y captación de clientes en automático con Inteligencia Artificial.",
-    p3l1: "Todo lo de Negocio Pro", p3l2: "Chatbot IA entrenado con tu negocio", p3l3: "Respuestas automáticas 24/7", p3l4: "Captura de prospectos (leads)", p3l5: "Envío de clientes a tu WhatsApp",
-    p3btn: "Quiero Web con IA",
-    p4t: "Sistema a Medida", p4s: "Dashboards privados, control de clientes, membresías e inventario.",
-    p4l1: "Panel privado con login y roles", p4l2: "Base de datos en la nube", p4l3: "Gestión de clientes / inventario", p4l4: "Reportes PDF / Excel y gráficas", p4l5: "Instalable en móvil como PWA",
-    p4btn: "Consultar proyecto",
-    calloutTag: "🔥 OFERTA DE TEMPORADA · CÓDIGO: WEB20",
-    tcBadge: "💡 Claridad Total",
-    tcTitle: "Costos Claros y Sin Letras Pequeñas",
-    tcSub: "Para que sepas exactamente cuánto inviertes desde el primer día:",
-    tc1Title: "Diseño & Creación Web", tc1Type: "Pago único (20% OFF)", tc1Desc: "Tu sitio 100% terminado, probado en celulares y entregado en 3 a 5 días.",
-    tc2Title: "Dominio .com + Hosting", tc2Type: "al año (~$2.50 al mes)", tc2Desc: "Tu nombre en internet (tunegocio.com) y servidor en la nube de alta velocidad.",
-    tc3Title: "Mantenimiento & Cambios", tc3Type: "al mes (Opcional)", tc3Desc: "Actualización de fotos, cambios de precios y soporte continuo. Cancela cuando quieras.",
-    calloutTitle: "20% de descuento asegurado en tu nuevo sitio web",
-    calloutDesc: "Menciona el código WEB20 al escribir por WhatsApp o Discord para congelar tu 20% de descuento de inmediato. Incluye garantía de satisfacción: te mostramos avances interactivos de tu diseño antes de la entrega final.",
-    perk1: "✓ Sin costos ocultos", perk2: "✓ Dominio y puesta en marcha incluida", perk3: "✓ Soporte continuo después de la entrega",
-    slotsLabel: "Cupos con 20% OFF este mes:", slotsCount: "Quedan 2 cupos de 5 disponibles", calloutBtn: "Apartar mi 20% OFF por WhatsApp",
+    svcLabel: "Servicios", svcTitle: "¿Qué tipo de sitio necesitas?", svcDesc: "Cada proyecto se diseña desde cero según tu marca, tu mercado y tus objetivos comerciales.",
+    s1t: "Landing Pages", s1d: "Página de aterrizaje enfocada en presentar tu servicio y convertir visitas en cotizaciones reales.",
+    s6t: "Servicios Locales & Home Services", s6d: "Webs pensadas para landscaping, limpieza, remodelación y contratistas con solicitudes rápidas de cotización.",
+    s2t: "Clínicas, Restaurantes & Turismo", s2d: "Catálogo de servicios o menú digital, galería Antes/Después, mapa, horarios y reservas directas.",
+    s3t: "Sistemas de Gestión & CRM", s3d: "Paneles administrativos con control de clientes, citas, pagos, reportes PDF y gráficas en tiempo real.",
+    s4t: "Catálogos & Tiendas Online", s4d: "Catálogos visuales de productos con carrito de compras y una experiencia móvil fluida.",
+    s5t: "Plataformas Educativas", s5d: "Estructuras web con portales dedicados para alumnos, docentes y padres de familia.",
+    priceLabel: "Soluciones", priceTitle: "Proyectos a la medida de tu negocio", priceDesc: "Cada sitio se cotiza según tus objetivos y alcance real. Sin paquetes rígidos ni costos ocultos.",
+    quoteSub: "Presupuesto personalizado", quoteLabel: "A cotizar", popular: "Más solicitado", ask: "Solicitar cotización",
+    aiBadge: "Automatización IA", corpBadge: "A medida",
+    p1t: "Landing Page", p1s: "Sitio de una página enfocado en presentar tus servicios y captar clientes desde el primer día.",
+    p1l1: "Diseño 100% personalizado", p1l2: "Adaptada a celular y tablet", p1l3: "Formulario y contacto directo", p1l4: "Carga ultra rápida (< 1s)", p1l5: "SEO básico y puesta en marcha",
+    p2t: "Sitio Web Empresarial", p2s: "Sitio completo multi-sección para empresas de servicios, clínicas, restaurantes y turismo.",
+    p2l1: "Todo lo de Landing Page", p2l2: "Catálogo de servicios o menú", p2l3: "Galería, mapa, reseñas y horarios", p2l4: "Versión bilingüe EN / ES opcional", p2l5: "SEO local optimizado para Google",
+    p3t: "Web + Asistente IA", p3s: "Atención 24/7 y captura automática de prospectos entrenada con la información de tu negocio.",
+    p3l1: "Todo lo de Sitio Web Empresarial", p3l2: "Asistente IA entrenado con tu negocio", p3l3: "Respuestas automáticas 24/7", p3l4: "Calificación de clientes potenciales", p3l5: "Envío de solicitudes a tu correo o WhatsApp",
+    p4t: "Sistema Web a Medida", p4s: "Dashboards privados, reservas online, CRM de clientes, reportes y aplicaciones PWA.",
+    p4l1: "Panel privado con login y roles", p4l2: "Base de datos en la nube en tiempo real", p4l3: "Gestión de clientes, citas o inventario", p4l4: "Reportes PDF / Excel y gráficas", p4l5: "Instalable en móvil como PWA",
+    tcBadge: "Claridad Total", tcTitle: "Condiciones claras desde el primer día", tcSub: "Recibes una propuesta cerrada por escrito antes de iniciar el proyecto:",
+    tc1Title: "Diseño & Desarrollo", tc1Price: "Pago por proyecto", tc1Type: "Sin cargos sorpresa", tc1Desc: "Cotización clara según alcance, con avances interactivos antes de la entrega final.",
+    tc2Title: "Dominio & Hosting", tc2Price: "100% a tu nombre", tc2Type: "Propiedad total", tc2Desc: "Configuramos tu dominio propio (tunegocio.com) y hosting rápido sin ataduras.",
+    tc3Title: "Mantenimiento & Soporte", tc3Price: "Plan opcional", tc3Type: "Cuando lo necesites", tc3Desc: "Actualización de fotos, textos, mejoras continuas y soporte técnico sin permanencia.",
     procLabel: "Metodología", procTitle: "Cómo trabajo tu proyecto",
-    st1t: "Conversación inicial", st1d: "Me cuentas sobre tu negocio, tus metas y tus referencias visuales.",
-    st2t: "Propuesta visual", st2d: "Creo una maqueta de diseño con tus colores, tipografía y estilo.",
-    st3t: "Maquetación", st3d: "Desarrollo la página interactiva y ajustamos detalles con tus comentarios.",
-    st4t: "Entrega final", st4d: "Te entrego tu sitio listo para usar y te asesoro para ponerlo en marcha.",
+    st1t: "Conversación inicial", st1d: "Me cuentas sobre tu negocio, tus metas y tus referencias. Recibes una cotización clara.",
+    st2t: "Propuesta visual", st2d: "Diseño un avance interactivo con tu marca, colores y contenido real.",
+    st3t: "Desarrollo", st3d: "Construyo el sitio completo, lo probamos en móvil y afinamos detalles contigo.",
+    st4t: "Lanzamiento", st4d: "Publicamos tu web con tu dominio propio y te acompaño tras el lanzamiento.",
     faqTitle: "Preguntas frecuentes",
-    q1: "¿Cuánto tarda en estar listo mi diseño?", a1: "Una landing page suele tomar pocos días; un sitio más extenso con catálogo o panel toma un poco más. Te doy un cronograma claro antes de iniciar.",
-    q2: "¿Se verá bien en teléfonos móviles?", a2: "Por supuesto. Cada diseño es 100% responsive y se revisa con cuidado en celular, tablet y monitor de escritorio.",
-    q3: "¿Puedo pedir cambios durante el diseño?", a3: "Sí. Te voy mostrando avances para que podamos afinar colores, textos y distribución hasta que quede exactamente como quieres.",
-    q4: "¿Cómo recibo mi sitio?", a4: "Te entrego los archivos listos o te ayudo a publicarlo en tu hosting y vincular tu propio dominio.",
-    q5: "¿Cómo acordamos el pago?", a5: "Podemos trabajar de manera segura a través de mi perfil de Fiverr o coordinar directamente por Discord.",
-    ctaLabel: "Contacto", ctaTitle: "¿Tienes una idea en mente?",
-    ctaDesc: "Escríbeme por Discord o Fiverr. Cuéntame sobre tu proyecto y te responderé con una cotización sin compromiso.",
+    q1: "¿Cuánto tarda en estar listo mi sitio?", a1: "Una landing page suele entregarse en 3 a 5 días; un sitio empresarial multi-sección o sistema a medida toma entre 1 y 3 semanas. Antes de empezar te doy un cronograma exacto.",
+    q2: "¿Se verá bien en teléfonos móviles?", a2: "Por supuesto. Cada diseño es 100% responsive y se prueba con cuidado en celular, tablet y computadora.",
+    q3: "¿Puedo pedir cambios durante el proceso?", a3: "Sí. Te muestro avances interactivos durante el desarrollo para ajustar colores, textos y secciones antes de publicar.",
+    q4: "¿Incluye dominio y publicación?", a4: "Te ayudo a configurar tu dominio propio (tunegocio.com) y publicar el sitio en hosting de alta velocidad para que quede 100% operativo y a tu nombre.",
+    q5: "¿Cómo se realiza el pago?", a5: "Trabajamos con 50% al iniciar y 50% contra entrega y aprobación final. Acepto transferencia bancaria, Zelle y PayPal.",
+    ctaLabel: "Contacto", ctaTitle: "Solicita una cotización para tu proyecto",
+    ctaDesc: "Cuéntame qué hace tu negocio y qué necesitas lograr. Te responderé en menos de 24 horas con una propuesta clara y sin compromiso.",
+    waBtnLabel: "WhatsApp directo",
+    waMsg: "Hola Jonas, vi tu portafolio y quiero solicitar una cotización para un sitio web",
+    fNameLabel: "Nombre", fNamePh: "Tu nombre",
+    fEmailLabel: "Correo electrónico", fEmailPh: "tu@negocio.com",
+    fBizLabel: "Negocio / Rubro", fBizPh: "Ej. Landscaping, Clínica, Restaurante...",
+    fServiceLabel: "Tipo de proyecto",
+    opt1: "Landing Page", opt2: "Sitio Web Empresarial", opt3: "Web + Asistente IA", opt4: "Sistema Web a Medida",
+    fMsgLabel: "Cuéntame sobre tu proyecto", fMsgPh: "¿Qué hace tu negocio y qué objetivo tienes con el sitio?",
+    fSubmit: "Enviar solicitud de cotización",
+    fSending: "Enviando...",
+    fSent: "Solicitud enviada. Te responderé en menos de 24 horas.",
+    fMailtoNote: "Se abrió tu aplicación de correo para enviar la solicitud a contact@jonasbuilds.me.",
+    fError: "No se pudo enviar automáticamente. Escríbeme directo a contact@jonasbuilds.me o por WhatsApp.",
     fHome: "Inicio", mFeatures: "Detalles del diseño", mClose: "Cerrar", mQuote: "Cotizar este estilo",
     tabDesign: "Diseño", tabInfo: "Detalles", scrollHint: "Desliza para ver la página completa",
     likeThis: "¿Te gustaría un diseño con este estilo?"
   },
   en: {
-    navWork: "Projects", navServices: "Services", navPricing: "Pricing", navProcess: "Process", navCta: "Get a quote",
-    heroEyebrow: "Live Websites & Custom Prototypes",
+    pageTitle: "Jonas Builds — Custom Web Design & Web Systems",
+    pageDesc: "Custom, fast, conversion-focused websites and web systems for local service businesses, clinics, hospitality, and growing brands.",
+    navWork: "Projects", navServices: "Services", navPricing: "Solutions", navProcess: "Process", navCta: "Request a quote",
+    heroEyebrow: "Live Websites & Custom Web Systems",
     heroT1: "Modern, custom", heroT2: "web design", heroT3: "for your brand.",
-    heroLead: "Explore live client websites, interactive demos, and custom prototypes: business landing pages, clinics, eco-tourism, dashboards, and online stores built from scratch.",
-    heroBtn1: "View projects", heroBtn2: "Let's talk about your idea",
-    stat1: "Featured projects", stat2: "Active discount", stat3: "Landing from", fb1: "Fast loading", fb2: "100% responsive",
+    heroLead: "Fast, custom websites engineered to generate leads for local service businesses, clinics, hospitality, and growing brands. Built from scratch.",
+    heroBtn1: "View projects", heroBtn2: "Request a quote",
+    heroMockLive: "montanasantaemilia.com · Live",
+    stat1: "Featured projects", stat2: "Bilingual websites", stat3: "Custom built", fb1: "Fast loading", fb2: "100% responsive",
     workLabel: "Portfolio", workTitle: "Selected Projects & Designs",
     workDesc: "Live production websites and interactive demos. Hover over any screen to scroll through the full page, or click to view details.",
     featTag: "Live Website · Eco-Tourism & Nature Reserve",
     featDesc: "Official production website live at montanasantaemilia.com for a 200+ hectare eco-tourism reserve in Danlí, Honduras. Built to showcase its mountain pool, boat lagoon, waterfall, route guide, and direct WhatsApp inquiries.",
     featL1: "Live in production at montanasantaemilia.com", featL2: "Local SEO with Google structured data", featL3: "Real photo gallery, video & visitor guide", featL4: "Live hours badge & one-tap WhatsApp contact",
     viewDesign: "View full design", visitLive: "Visit live site ↗", openDemo: "Try live demo ↗", details: "View details", quoteThis: "Request similar design",
-    fAll: "All", fBusiness: "Business & Tourism", fApps: "Systems & Apps", fShop: "E-commerce", fGaming: "Gaming",
+    fAll: "All", fBusiness: "Business & Tourism", fApps: "Systems & Apps", fShop: "E-commerce",
     demoNote: "This portfolio includes both live production client websites (marked as 'Live site') as well as interactive demos and UI/UX concepts showcasing different industries and visual styles.",
-    svcLabel: "Services", svcTitle: "What kind of website do you need?", svcDesc: "Every concept is tailored from scratch to match your project's identity and goals.",
-    s1t: "Landing Pages", s1d: "A striking single-page layout to present your brand, product, or service and turn visitors into clients.",
-    s2t: "Restaurants & Tourism", s2d: "Digital menu, photo gallery, reservations, map, and one-tap WhatsApp contact.",
-    s3t: "Panels & Dashboards", s3d: "Clean admin interfaces with client management, metrics, and report views.",
-    s4t: "Catalogs & Stores", s4d: "Visual product catalogs with a shopping cart and seamless browsing flow.",
-    s5t: "Educational Platforms", s5d: "Organized web structures with dedicated portals for students, teachers, and parents.",
-    s6t: "Gaming Server Websites", s6d: "Themed gaming server pages with rank cards, store layout, and Discord community integration.",
-    priceLabel: "Special Offer", priceTitle: "20% OFF on All Web Plans", priceDesc: "Limited-time promotional pricing. Automatically applied with promo code WEB20.",
-    bBadge: "🔥 ACTIVE OFFER", bText: "20% OFF on all website projects this month · Code: WEB20 (Only 2 slots left)", bBtn: "Claim 20% OFF ↗",
-    from: "Starting from", investment: "Investment", quote: "Custom quote", popular: "Most popular · -20%", choose: "Get started", ask: "Request quote",
-    aiBadge: "✨ 24/7 AI Chat · -20%", corpBadge: "Enterprise · -20%", from400: "Starting at $400",
-    p1t: "Landing Express", p1s: "1 high-converting page with direct WhatsApp button. Ready to sell fast.",
-    p1Save: "You save $20 · 20% OFF", p2Save: "You save $40 · 20% OFF", p3Save: "You save $60 · 20% OFF", p4Save: "You save $100+ · 20% OFF",
-    p1l1: "100% custom visual design", p1l2: "Mobile & tablet responsive", p1l3: "Floating WhatsApp button", p1l4: "Ultra-fast load speed (< 1s)", p1l5: "Basic SEO & domain setup",
-    p1btn: "Get it for $80",
-    p2t: "Business / Menu Pro", p2s: "Multi-section website for restaurants, clinics, tourism and local businesses.",
-    p2l1: "Everything in Landing Express", p2l2: "Digital menu or product catalog", p2l3: "Photo gallery, map & hours", p2l4: "Local Google SEO optimization", p2l5: "Animations & smooth interactions",
-    p2btn: "Claim 20% OFF",
-    p3t: "Web with AI Chatbot", p3s: "24/7 automated client support and lead capture powered by Artificial Intelligence.",
-    p3l1: "Everything in Business Pro", p3l2: "Custom AI chatbot trained on your business", p3l3: "24/7 instant automated replies", p3l4: "Automatic lead qualification", p3l5: "Direct customer leads to WhatsApp",
-    p3btn: "Get Web with AI",
-    p4t: "Custom Web System", p4s: "Private management dashboards, customer control, memberships, and inventory.",
-    p4l1: "Secure admin panel with user roles", p4l2: "Real-time cloud database", p4l3: "Client / inventory management", p4l4: "PDF / Excel reports & charts", p4l5: "Installable as mobile app (PWA)",
-    p4btn: "Discuss custom project",
-    calloutTag: "🔥 LIMITED OFFER · CODE: WEB20",
-    tcBadge: "💡 Total Clarity",
-    tcTitle: "Transparent Pricing with Zero Surprises",
-    tcSub: "Know exactly what you invest from day one:",
-    tc1Title: "Web Design & Setup", tc1Type: "One-time fee (20% OFF)", tc1Desc: "Your website 100% completed, mobile-tested and delivered in 3 to 5 days.",
-    tc2Title: ".com Domain + Fast Hosting", tc2Type: "per year (~$2.50/month)", tc2Desc: "Your web address (yourbusiness.com) and ultra-fast cloud server.",
-    tc3Title: "Maintenance & Updates", tc3Type: "per month (Optional)", tc3Desc: "Photo updates, price changes, and ongoing support. Cancel anytime.",
-    calloutTitle: "Guaranteed 20% Discount on Your Next Website",
-    calloutDesc: "Mention code WEB20 on WhatsApp or Discord to lock in your 20% discount immediately. Includes 100% satisfaction guarantee: we show you interactive previews before final delivery.",
-    perk1: "✓ No hidden fees", perk2: "✓ Domain & deployment setup included", perk3: "✓ Post-launch support included",
-    slotsLabel: "Discount slots remaining this month:", slotsCount: "Only 2 of 5 slots available", calloutBtn: "Claim 20% OFF via WhatsApp",
+    svcLabel: "Services", svcTitle: "What kind of website do you need?", svcDesc: "Every project is built from scratch to match your brand, market, and business goals.",
+    s1t: "Landing Pages", s1d: "A focused, high-converting single-page site designed to present your offer and capture real leads.",
+    s6t: "Local & Home Services", s6d: "Lead-focused websites for landscaping, cleaning, remodeling, and local contractors with fast quote requests.",
+    s2t: "Clinics, Restaurants & Tourism", s2d: "Service catalogs or digital menus, Before/After galleries, maps, hours, and direct booking.",
+    s3t: "Management Systems & CRM", s3d: "Custom admin dashboards with client tracking, bookings, payments, PDF reports, and live analytics.",
+    s4t: "Catalogs & Online Stores", s4d: "Visual product catalogs with a shopping cart and seamless mobile browsing experience.",
+    s5t: "Educational Platforms", s5d: "Organized web portals designed for students, teachers, and parents.",
+    priceLabel: "Solutions", priceTitle: "Solutions tailored to your business", priceDesc: "Every project is quoted based on your real goals and scope. No rigid bundles or hidden fees.",
+    quoteSub: "Tailored proposal", quoteLabel: "Custom Quote", popular: "Most requested", ask: "Request a quote",
+    aiBadge: "AI Automation", corpBadge: "Custom",
+    p1t: "Landing Page", p1s: "Single-page website focused on showcasing your services and capturing leads from day one.",
+    p1l1: "100% custom visual design", p1l2: "Mobile & tablet responsive", p1l3: "Lead form & direct contact", p1l4: "Ultra-fast load speed (< 1s)", p1l5: "Basic SEO & launch setup",
+    p2t: "Business Website", p2s: "Multi-section website for home services, clinics, restaurants, and local businesses.",
+    p2l1: "Everything in Landing Page", p2l2: "Service catalog or digital menu", p2l3: "Gallery, map, reviews & hours", p2l4: "Optional EN / ES bilingual toggle", p2l5: "Local Google SEO optimization",
+    p3t: "Web + AI Assistant", p3s: "24/7 automated support and lead qualification trained specifically on your business.",
+    p3l1: "Everything in Business Website", p3l2: "AI assistant trained on your business", p3l3: "24/7 instant automated replies", p3l4: "Automatic lead qualification", p3l5: "Lead delivery to email or WhatsApp",
+    p4t: "Custom Web System", p4s: "Private admin dashboards, online booking portals, client CRM, reports, and PWA apps.",
+    p4l1: "Secure admin panel with user roles", p4l2: "Real-time cloud database", p4l3: "Client, booking & inventory tracking", p4l4: "PDF / Excel reports & charts", p4l5: "Installable mobile web app (PWA)",
+    tcBadge: "Total Clarity", tcTitle: "Clear terms from day one", tcSub: "You receive a written, fixed-scope proposal before any work begins:",
+    tc1Title: "Design & Development", tc1Price: "Fixed project quote", tc1Type: "No hidden fees", tc1Desc: "Clear pricing based on scope, with interactive previews before final delivery.",
+    tc2Title: "Domain & Hosting", tc2Price: "100% in your name", tc2Type: "Full ownership", tc2Desc: "We set up your custom domain (yourbusiness.com) and fast cloud hosting with no lock-in.",
+    tc3Title: "Maintenance & Support", tc3Price: "Optional plan", tc3Type: "Whenever you need it", tc3Desc: "Photo updates, copy changes, ongoing improvements, and technical support on demand.",
     procLabel: "Methodology", procTitle: "How I build your project",
-    st1t: "Initial conversation", st1d: "We discuss your brand, goals, and visual preferences.",
-    st2t: "Visual mockup", st2d: "I draft a design concept with your colors, typography, and content.",
-    st3t: "Implementation", st3d: "I build the interactive page and refine details based on your feedback.",
-    st4t: "Final handover", st4d: "I deliver your clean files and guide you on publishing online.",
+    st1t: "Initial conversation", st1d: "We discuss your business, goals, and visual references. You receive a clear quote.",
+    st2t: "Visual preview", st2d: "I create an interactive design preview using your brand colors and real content.",
+    st3t: "Development", st3d: "I build the full site, test it on mobile, and refine every detail with your feedback.",
+    st4t: "Launch", st4d: "We publish your website on your custom domain with post-launch support included.",
     faqTitle: "Frequently asked questions",
-    q1: "How long does a design take?", a1: "A landing page usually takes a few days; a multi-section catalog or dashboard takes slightly longer. I give you a clear delivery timeline upfront.",
-    q2: "Will it look great on mobile?", a2: "Absolutely. Every design is 100% responsive and carefully tested on phones, tablets, and desktop displays.",
-    q3: "Can I request changes?", a3: "Yes. I share progress throughout the process so we can refine colors, typography, and layout until you love the result.",
-    q4: "How do I receive the website?", a4: "I provide clean, ready-to-deploy files and can assist in pointing your domain and publishing it on your hosting.",
-    q5: "How are payments handled?", a5: "We can work securely via my Fiverr profile or coordinate directly on Discord.",
-    ctaLabel: "Contact", ctaTitle: "Have a project in mind?",
-    ctaDesc: "Message me on Discord or Fiverr. Tell me about your idea and I will get back to you with a free quote.",
+    q1: "How long does a website take?", a1: "A landing page typically takes 3 to 5 days; a multi-section business website or custom web system takes 1 to 3 weeks. You get a clear timeline upfront.",
+    q2: "Will it look great on mobile?", a2: "Absolutely. Every design is 100% responsive and tested thoroughly on phones, tablets, and desktop displays.",
+    q3: "Can I request changes during development?", a3: "Yes. I share interactive previews throughout the build so we can refine colors, copy, and layout before launch.",
+    q4: "Do you handle domain and publishing?", a4: "Yes. I help connect your custom domain (yourbusiness.com) and publish on fast cloud hosting, 100% under your ownership.",
+    q5: "How are payments handled?", a5: "Projects are split 50% upfront and 50% upon final approval. I accept bank transfer, Zelle, and PayPal.",
+    ctaLabel: "Contact", ctaTitle: "Request a quote for your project",
+    ctaDesc: "Tell me about your business and what you want to achieve. I will reply within 24 hours with a clear, no-obligation proposal.",
+    waBtnLabel: "Message on WhatsApp",
+    waMsg: "Hi Jonas, I saw your portfolio and would like to request a quote for a website",
+    fNameLabel: "Name", fNamePh: "Your name",
+    fEmailLabel: "Email address", fEmailPh: "you@business.com",
+    fBizLabel: "Business / Industry", fBizPh: "e.g. Landscaping, MedSpa, Restaurant...",
+    fServiceLabel: "Project type",
+    opt1: "Landing Page", opt2: "Business Website", opt3: "Web + AI Assistant", opt4: "Custom Web System",
+    fMsgLabel: "Tell me about your project", fMsgPh: "What does your business do and what are you looking to build?",
+    fSubmit: "Send quote request",
+    fSending: "Sending...",
+    fSent: "Request sent. I will get back to you within 24 hours.",
+    fMailtoNote: "Your email app opened to send your request to contact@jonasbuilds.me.",
+    fError: "Could not send automatically. Please email contact@jonasbuilds.me or reach out on WhatsApp.",
     fHome: "Home", mFeatures: "Design highlights", mClose: "Close", mQuote: "Quote this style",
     tabDesign: "Design", tabInfo: "Details", scrollHint: "Scroll down to see the full page",
     likeThis: "Would you like a design in this style?"
@@ -371,7 +378,7 @@ function renderGrid() {
     return `
     <article class="card reveal in ${active !== "all" && p.cat !== active ? "hide" : ""}" data-cat="${p.cat}">
       <div class="frame" data-open="${p.id}" style="cursor:zoom-in" title="${t("viewDesign")}">
-        <div class="mock-bar"><i></i><i></i><i></i><span>${esc(p.mock)}</span></div>
+        <div class="mock-bar"><i></i><i></i><i></i><span>${esc(L.mock)}</span></div>
         <div class="screen ${p.phone ? "is-phone" : ""}"><img src="${src}" alt="${esc(p.title)}" loading="lazy"></div>
       </div>
       <div class="card-body">
@@ -381,7 +388,7 @@ function renderGrid() {
         </div>
         <h3>${esc(p.title)}</h3>
         <p>${esc(L.desc)}</p>
-        <div class="tags">${p.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div>
+        <div class="tags">${L.tags.map(x => `<span>${esc(x)}</span>`).join("")}</div>
         <div class="card-actions">
           <button class="btn btn-dark" data-open="${p.id}"><span>${t("viewDesign")}</span> 🔍</button>
           ${secondBtn}
@@ -427,7 +434,7 @@ function openModal(id) {
   const L = p[lang];
   const mTopCat = $("#mTopCat"); if (mTopCat) mTopCat.textContent = L.cat;
   const mTopTitle = $("#mTopTitle"); if (mTopTitle) mTopTitle.textContent = p.title;
-  const mUrl = $("#mUrl"); if (mUrl) mUrl.textContent = p.mock;
+  const mUrl = $("#mUrl"); if (mUrl) mUrl.textContent = L.mock;
 
   const sc = $("#mScroll");
   sc?.classList.toggle("is-phone", !!p.phone);
@@ -446,7 +453,7 @@ function openModal(id) {
   const mFeatures = $("#mFeatures");
   if (mFeatures) mFeatures.innerHTML = L.features.map(f => `<li>${esc(f)}</li>`).join("");
   const mTags = $("#mTags");
-  if (mTags) mTags.innerHTML = p.tags.map(x => `<span>${esc(x)}</span>`).join("");
+  if (mTags) mTags.innerHTML = L.tags.map(x => `<span>${esc(x)}</span>`).join("");
   const mBtns = $("#mBtns");
   if (mBtns) {
     const extBtn = p.url
@@ -467,20 +474,116 @@ function closeModal() {
   }
 }
 document.addEventListener("click", e => {
+  const planBtn = e.target.closest("[data-plan]");
+  if (planBtn) {
+    const sel = $("#qfService");
+    if (sel) sel.value = planBtn.dataset.plan;
+  }
   const o = e.target.closest("[data-open]");
   if (o && !e.target.closest("a:not([data-open])")) { e.preventDefault(); openModal(o.dataset.open); return; }
   if (e.target.closest("[data-close]")) closeModal();
 });
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
 
+function updateContactLinks(l) {
+  const waHref = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(T[l].waMsg)}`;
+  const waBtn = $("#contactWaBtn");
+  const waFloat = $("#waFloat");
+  if (waBtn) waBtn.href = waHref;
+  if (waFloat) {
+    waFloat.href = waHref;
+    waFloat.setAttribute("aria-label", T[l].waBtnLabel);
+  }
+}
+
 function setLang(l) {
   lang = l; localStorage.setItem("jb-lang", l);
   document.documentElement.lang = l;
+  document.title = T[l].pageTitle;
+  const metaDesc = $('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute("content", T[l].pageDesc);
   $$(".lang button").forEach(b => b.classList.toggle("active", b.dataset.lang === l));
-  $$("[data-i18n]").forEach(el => { const v = T[l][el.dataset.i18n]; if (v) el.textContent = v; });
+  $$("[data-i18n]").forEach(el => {
+    const v = T[l][el.dataset.i18n];
+    if (!v) return;
+    if (el.dataset.i18n === "tc1Price" || el.dataset.i18n === "tc2Price" || el.dataset.i18n === "tc3Price") {
+      const small = el.querySelector("small");
+      if (small) {
+        const typeKey = small.dataset.i18n;
+        el.childNodes[0].nodeValue = v + " ";
+        if (typeKey && T[l][typeKey]) small.textContent = T[l][typeKey];
+        return;
+      }
+    }
+    el.textContent = v;
+  });
+  $$("[data-i18n-ph]").forEach(el => {
+    const v = T[l][el.dataset.i18nPh];
+    if (v) el.setAttribute("placeholder", v);
+  });
+  updateContactLinks(l);
   renderGrid();
 }
 $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
+
+// Quote form handler (Web3Forms when configured, mailto fallback otherwise)
+const quoteForm = $("#quoteForm");
+if (quoteForm) {
+  quoteForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const status = $("#qfStatus");
+    const submitBtn = $("#qfSubmit");
+    const name = $("#qfName").value.trim();
+    const email = $("#qfEmail").value.trim();
+    const business = $("#qfBiz").value.trim();
+    const service = $("#qfService").value;
+    const message = $("#qfMsg").value.trim();
+
+    if (WEB3FORMS_KEY) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = t("fSending");
+      status.textContent = "";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: `New Quote Request (${service}) — ${name}`,
+            from_name: name,
+            email,
+            business,
+            service,
+            message
+          })
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.textContent = t("fSent");
+          status.className = "qf-status ok";
+          quoteForm.reset();
+        } else {
+          throw new Error("Form error");
+        }
+      } catch {
+        status.textContent = t("fError");
+        status.className = "qf-status err";
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = t("fSubmit");
+      }
+      return;
+    }
+
+    const subject = encodeURIComponent(`Quote Request: ${service} — ${name}`);
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nBusiness: ${business || "-"}\nProject Type: ${service}\n\nDetails:\n${message}`
+    );
+    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
+    status.textContent = t("fMailtoNote");
+    status.className = "qf-status ok";
+  });
+}
 
 const nav = $("#nav");
 addEventListener("scroll", () => nav.classList.toggle("scrolled", scrollY > 30), { passive: true });
