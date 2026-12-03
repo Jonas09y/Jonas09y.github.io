@@ -52,6 +52,27 @@ const PROJECTS = [
     }
   },
   {
+    id: "greenline", cat: "business", customImg: "demo-landscaping/assets/landscaping-hero.jpg",
+    url: "demo-landscaping/", demo: true,
+    title: "Greenline Grounds",
+    es: {
+      mock: "Greenline Grounds · Landscaping Fairfield, CT",
+      cat: "Home Services · Landscaping",
+      badge: "Demo interactivo",
+      tags: ["Landscaping", "Bilingüe EN/ES", "Antes / Después", "Cotizador", "Responsive"],
+      desc: "Sitio web bilingüe orientado a captar clientes para empresas de landscaping y servicios locales en EE.UU. Incluye slider interactivo Antes/Después, reseñas de Google, zonas de cobertura y formulario rápido de cotización.",
+      features: ["Comparador interactivo Antes y Después táctil", "Formulario de cotización rápida por tamaño y servicio", "Reseñas de Google, zonas de cobertura y llamada en 1 toque", "Personalizable en minutos desde un solo archivo config.js", "Cambio instantáneo Inglés / Español"]
+    },
+    en: {
+      mock: "Greenline Grounds · Landscaping Fairfield, CT",
+      cat: "Home Services · Landscaping",
+      badge: "Interactive demo",
+      tags: ["Landscaping", "Bilingual EN/ES", "Before / After", "Lead Form", "Responsive"],
+      desc: "High-converting bilingual website built for US landscaping and local home service contractors. Features an interactive Before/After slider, Google reviews, service areas, and a fast estimate form.",
+      features: ["Interactive touch-friendly Before & After slider", "Fast estimate request form by property size & service", "Google reviews, coverage towns & one-tap call/SMS", "Customizable in minutes via a single config.js file", "Instant English / Spanish bilingual toggle"]
+    }
+  },
+  {
     id: "pulsebook", cat: "apps", img: "pulsebook",
     url: "demo-sistema/", demo: true,
     title: "PulseBook Pro",
@@ -368,7 +389,7 @@ function renderGrid() {
   const active = $("#filters .active")?.dataset.filter || "all";
   grid.innerHTML = PROJECTS.filter(p => p.id !== "santa-emilia").map(p => {
     const L = p[lang];
-    const src = p.phone ? `assets/web/${p.img}.webp` : `assets/web/${p.img}-full.webp`;
+    const src = p.customImg || (p.phone ? `assets/web/${p.img}.webp` : `assets/web/${p.img}-full.webp`);
     const statusCls = p.live ? "live" : p.demo ? "demo" : "";
     const secondBtn = p.live
       ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="btn btn-live">${t("visitLive")}</a>`
@@ -440,7 +461,7 @@ function openModal(id) {
   sc?.classList.toggle("is-phone", !!p.phone);
   const img = $("#mImg");
   if (img) {
-    img.src = p.phone ? `assets/web/${p.img}.webp` : `assets/web/${p.img}-full.webp`;
+    img.src = p.customImg || (p.phone ? `assets/web/${p.img}.webp` : `assets/web/${p.img}-full.webp`);
     img.alt = p.title;
   }
   switchModalTab("design");
