@@ -4,7 +4,7 @@
 
 // Optional: Paste your free Web3Forms access key (https://web3forms.com)
 // to receive quote form submissions directly in contact@jonasbuilds.me without opening an email client.
-const WEB3FORMS_KEY = "";
+const WEB3FORMS_KEY = "d29448ea-a5eb-4787-bebf-a0d616bd68af";
 const CONTACT_EMAIL = "contact@jonasbuilds.me";
 const WA_NUMBER = "50496831034";
 
