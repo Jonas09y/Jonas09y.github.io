@@ -1,4 +1,4 @@
-﻿// ===== Nav & Progress Bar =====
+// ===== Nav & Progress Bar =====
 const nav = document.getElementById('nav');
 const progress = document.getElementById('progress');
 addEventListener('scroll', () => {
@@ -130,7 +130,7 @@ const ES = {
   'hero.cardTag': 'Pacientes nuevos', 'hero.card': 'Consulta <strong>$75</strong> — se abona a tu tratamiento',
   'pil.t1': 'Inyectables y Tox', 'pil.s1': 'Botox · Xeomin · Relleno de Labios',
   'pil.t2': 'Renovación Facial', 'pil.s2': 'Microneedling · VI Peel',
-  'pil.t3': 'Medicina Regenerativa', 'pil.s3': 'Cellenis PRF · PRP Capilar',
+  'pil.t3': 'Medicina Regenerativa', 'pil.s3': 'Cellenis Derma PRP · PRP Capilar',
   'pil.t4': 'Eventos Privados', 'pil.s4': 'Concierge Tox Parties',
   'results.eyebrow': 'Pacientes reales · Resultados reales',
   'results.title': 'Pasa el cursor sobre la foto para <em>ver la diferencia</em>',
@@ -139,8 +139,17 @@ const ES = {
   'ba.tag': 'Frente y líneas de expresión', 'ba.title': 'Neurotoxina en Frente (Botox)',
   'ba.desc': 'Aplicación precisa de neurotoxina que relaja los músculos de la frente para una piel lisa y descansada — conservando tu expresión natural.',
   'ba.p1': 'Líneas de la frente visiblemente más suaves', 'ba.p2': 'Expresión natural y descansada', 'ba.p3': 'Resultados completos en 2 semanas',
+  'gal.eyebrow': 'Galería Antes y Después', 'gal.title': 'Más <em>transformaciones reales</em>',
+  'gal.fAll': 'Todos (7)', 'gal.fCellenis': 'Cellenis Derma PRP', 'gal.fTox': 'Neurotoxinas', 'gal.fLips': 'Relleno de Labios',
+  'gal.c1': 'Rejuvenecimiento de ojeras y tercio medio',
+  'gal.c2': 'Patas de gallo, textura y luminosidad',
+  'gal.c3': 'Volumen en pómulos y suavizado ocular',
+  'gal.c4': 'Luminosidad facial y lifting natural',
+  'gal.c5': 'Volumen natural, hidratación y definición',
+  'gal.c6': 'Suavizado de entrecejo (líneas 11)',
+  'gal.c7': 'Líneas de expresión en frente',
   'services.eyebrow': 'Tratamientos', 'services.title': 'Diseñados para tu rostro, <em>tus metas</em>',
-  'services.sub': 'Cada plan empieza con una consulta personalizada. Los precios incluyen nuestro 10% de descuento actual.',
+  'services.sub': 'Cada plan empieza con una consulta personalizada.',
   'from': 'desde',
   'svc.tox': 'Líneas de la frente, entrecejo (11s), patas de gallo, lifting de cejas, lip flip, sonrisa gingival y líneas nasales.',
   'svc.lipT': 'Relleno de Labios', 'svc.lipB': 'Volumen · Definición · Armonía',
@@ -188,6 +197,63 @@ function applyLang(l) {
   renderCase(activeCase);
 }
 langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en'));
+
+// ===== Before & After Gallery Filters + Lightbox =====
+const galleryCards = Array.from(document.querySelectorAll('#baGallery .ba-card'));
+const filterBtns = document.querySelectorAll('.ba-filter');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
+    galleryCards.forEach(card => {
+      card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
+    });
+  });
+});
+
+const lb = document.getElementById('resultLightbox');
+if (lb && galleryCards.length) {
+  const lbImg = document.getElementById('lbImg');
+  const lbBadge = document.getElementById('lbBadge');
+  const lbText = document.getElementById('lbText');
+  let visibleCards = [];
+  let lbIdx = 0;
+
+  const showLb = idx => {
+    if (!visibleCards.length) return;
+    lbIdx = (idx + visibleCards.length) % visibleCards.length;
+    const card = visibleCards[lbIdx];
+    const img = card.querySelector('img');
+    lbImg.src = img.src;
+    lbImg.alt = img.alt;
+    lbBadge.textContent = card.querySelector('.ba-card-badge').textContent;
+    lbText.textContent = card.querySelector('figcaption p').textContent;
+  };
+  const openLb = card => {
+    visibleCards = galleryCards.filter(c => !c.classList.contains('hidden'));
+    showLb(visibleCards.indexOf(card));
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  };
+  const closeLb = () => {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+  };
+
+  galleryCards.forEach(card => card.addEventListener('click', () => openLb(card)));
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', () => showLb(lbIdx - 1));
+  document.getElementById('lbNext').addEventListener('click', () => showLb(lbIdx + 1));
+  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+  addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
+    if (e.key === 'ArrowRight') showLb(lbIdx + 1);
+  });
+}
 
 // ===== Prototype Demo Links (no external redirects) =====
 const demoToast = document.getElementById('demoToast');
