@@ -44,59 +44,63 @@ if (ba) {
   intro.observe(ba);
 }
 
-// ===== Before / After Case Switcher =====
-const CASES = {
-  botox: {
-    before: 'assets/img/ba_botox_before.jpg',
-    after: 'assets/img/ba_botox_after.jpg',
-    ratio: '404 / 195',
-    en: {
-      tag: 'Forehead & expression lines',
-      title: 'Forehead Neurotoxin',
-      desc: 'Precision neurotoxin placement relaxes overactive forehead muscles for a smooth, rested appearance — while preserving your natural expression.',
-      p1: 'Visibly smoother forehead lines',
-      p2: 'Natural, refreshed expression',
-      p3: 'Full results in 2 weeks'
-    },
-    es: {
-      tag: 'Frente y líneas de expresión',
-      title: 'Neurotoxina en Frente (Botox)',
-      desc: 'Aplicación precisa de neurotoxina que relaja los músculos de la frente para una piel lisa y descansada — conservando tu expresión natural.',
-      p1: 'Líneas de la frente visiblemente más suaves',
-      p2: 'Expresión natural y descansada',
-      p3: 'Resultados completos en 2 semanas'
-    }
-  },
-  acne: {
-    before: 'assets/img/ba_acne_before.png',
-    after: 'assets/img/ba_acne_after.png',
-    ratio: '584 / 216',
-    en: {
-      tag: 'Acne scars & texture',
-      title: 'Microneedling',
-      desc: 'A collagen-stimulating treatment that visibly softens acne scars, refines pores and evens out skin texture — with minimal downtime.',
-      p1: 'Smoother texture',
-      p2: 'Reduced scarring',
-      p3: 'Brighter, even tone'
-    },
-    es: {
-      tag: 'Cicatrices de acné y textura',
-      title: 'Microneedling',
-      desc: 'Tratamiento que estimula el colágeno para suavizar visiblemente las cicatrices de acné, refinar los poros y mejorar la textura de la piel — con mínima recuperación.',
-      p1: 'Textura más suave',
-      p2: 'Menos cicatrices',
-      p3: 'Tono más uniforme y luminoso'
-    }
-  }
+// ===== Before / After Case Switcher (treatment tabs + arrows) =====
+const IMG = 'assets/img/';
+const TOX_ES_DESC = 'Aplicación precisa de neurotoxina que relaja los músculos para una piel lisa y descansada — conservando tu expresión natural.';
+const TOX_EN_DESC = 'Precision neurotoxin placement relaxes overactive muscles for a smooth, rested appearance — while preserving your natural expression.';
+const CELL_EN = {
+  title: 'Cellenis Derma PRP',
+  desc: 'A natural treatment made from your own plasma that restores volume, softens fine lines and brings back a healthy, radiant glow.',
+  p1: 'Made from your own plasma', p2: 'Softer lines & renewed volume', p3: 'Natural, long-lasting radiance'
 };
-let activeCase = 'botox';
-function renderCase(key) {
-  const c = CASES[key];
-  if (!c || !ba) return;
+const CELL_ES = {
+  title: 'Cellenis Derma PRP',
+  desc: 'Un tratamiento natural hecho con tu propio plasma que restaura volumen, suaviza líneas finas y devuelve un brillo saludable y radiante.',
+  p1: 'Hecho con tu propio plasma', p2: 'Líneas suavizadas y volumen renovado', p3: 'Luminosidad natural y duradera'
+};
+const CASES = {
+  tox: [
+    { before: IMG + 'ba_botox_before.jpg', after: IMG + 'ba_botox_after.jpg', ratio: '404 / 195',
+      en: { tag: 'Forehead & expression lines', title: 'Forehead Neurotoxin', desc: TOX_EN_DESC, p1: 'Visibly smoother forehead lines', p2: 'Natural, refreshed expression', p3: 'Full results in 2 weeks' },
+      es: { tag: 'Frente y líneas de expresión', title: 'Neurotoxina en Frente', desc: TOX_ES_DESC, p1: 'Líneas de la frente visiblemente más suaves', p2: 'Expresión natural y descansada', p3: 'Resultados completos en 2 semanas' } },
+    { before: IMG + 'ba_glabella_before.jpg', after: IMG + 'ba_glabella_after.jpg', ratio: '480 / 312',
+      en: { tag: 'Frown lines (11s)', title: 'Glabella Neurotoxin', desc: TOX_EN_DESC, p1: 'Softened 11 lines between the brows', p2: 'A relaxed, approachable look', p3: 'Full results in 2 weeks' },
+      es: { tag: 'Entrecejo (líneas 11)', title: 'Neurotoxina en Entrecejo', desc: TOX_ES_DESC, p1: 'Líneas 11 del entrecejo suavizadas', p2: 'Mirada relajada y natural', p3: 'Resultados completos en 2 semanas' } },
+    { before: IMG + 'ba_forehead_before.jpg', after: IMG + 'ba_forehead_after.jpg', ratio: '465 / 350',
+      en: { tag: 'Deep forehead lines', title: 'Forehead Neurotoxin', desc: TOX_EN_DESC, p1: 'Deep horizontal lines smoothed', p2: 'Natural brow movement kept', p3: 'Full results in 2 weeks' },
+      es: { tag: 'Líneas profundas de frente', title: 'Neurotoxina en Frente', desc: TOX_ES_DESC, p1: 'Líneas horizontales profundas suavizadas', p2: 'Movimiento natural de cejas', p3: 'Resultados completos en 2 semanas' } }
+  ],
+  cellenis: [1, 2, 3, 4].map((n, i) => ({
+    before: IMG + 'ba_cellenis' + n + '_before.jpg', after: IMG + 'ba_cellenis' + n + '_after.jpg', ratio: '440 / 560',
+    en: Object.assign({ tag: ['Under-eye & midface', 'Crow\'s feet & texture', 'Cheeks & eye area', 'Full-face rejuvenation'][i] }, CELL_EN),
+    es: Object.assign({ tag: ['Ojeras y tercio medio', 'Patas de gallo y textura', 'Pómulos y contorno de ojos', 'Rejuvenecimiento facial completo'][i] }, CELL_ES)
+  })),
+  lips: [
+    { before: IMG + 'ba_lips2_before.jpg', after: IMG + 'ba_lips2_after.jpg', ratio: '590 / 262',
+      en: { tag: 'Volume & definition', title: 'Lip Filler', desc: 'Subtle, balanced enhancement that restores lost volume, hydrates and defines the lip border — never overdone.', p1: 'Natural, balanced volume', p2: 'Smoother, hydrated texture', p3: 'Defined lip border' },
+      es: { tag: 'Volumen y definición', title: 'Relleno de Labios', desc: 'Un realce sutil y armonioso que recupera volumen, hidrata y define el contorno de los labios — sin exagerar.', p1: 'Volumen natural y armonioso', p2: 'Textura más suave e hidratada', p3: 'Contorno definido' } }
+  ],
+  acne: [
+    { before: IMG + 'ba_acne_before.png', after: IMG + 'ba_acne_after.png', ratio: '584 / 216',
+      en: { tag: 'Acne scars & texture', title: 'Microneedling', desc: 'A collagen-stimulating treatment that visibly softens acne scars, refines pores and evens out skin texture — with minimal downtime.', p1: 'Smoother texture', p2: 'Reduced scarring', p3: 'Brighter, even tone' },
+      es: { tag: 'Cicatrices de acné y textura', title: 'Microneedling', desc: 'Tratamiento que estimula el colágeno para suavizar visiblemente las cicatrices de acné, refinar los poros y mejorar la textura de la piel — con mínima recuperación.', p1: 'Textura más suave', p2: 'Menos cicatrices', p3: 'Tono más uniforme y luminoso' } }
+  ]
+};
+let activeCase = 'tox';
+let activeIdx = 0;
+const baNav = document.getElementById('baNav');
+const baCount = document.getElementById('baCount');
+function renderCase(key, idx = 0) {
+  const list = CASES[key];
+  if (!list || !ba) return;
   activeCase = key;
+  activeIdx = (idx + list.length) % list.length;
+  const c = list[activeIdx];
   document.getElementById('baBefore').src = c.before;
   document.getElementById('baAfter').src = c.after;
   ba.style.aspectRatio = c.ratio;
+  const [w, h] = c.ratio.split('/').map(Number);
+  ba.style.maxWidth = w / h < 1 ? Math.round(520 * w / h) + 'px' : '';
   const copy = c[lang] || c.en;
   document.getElementById('baTag').textContent = copy.tag;
   document.getElementById('baTitle').textContent = copy.title;
@@ -104,11 +108,20 @@ function renderCase(key) {
   document.getElementById('baP1').textContent = copy.p1;
   document.getElementById('baP2').textContent = copy.p2;
   document.getElementById('baP3').textContent = copy.p3;
+  if (baNav) {
+    baNav.classList.toggle('single', list.length < 2);
+    baCount.textContent = (activeIdx + 1) + ' / ' + list.length;
+  }
   document.querySelectorAll('.ba-tab').forEach(b => b.classList.toggle('active', b.dataset.case === key));
   ba.classList.add('animating');
   ba.style.setProperty('--pos', '50%');
 }
-document.querySelectorAll('.ba-tab').forEach(btn => btn.addEventListener('click', () => renderCase(btn.dataset.case)));
+document.querySelectorAll('.ba-tab').forEach(btn => btn.addEventListener('click', () => renderCase(btn.dataset.case, 0)));
+if (baNav) {
+  ['mousemove', 'touchstart', 'touchmove'].forEach(ev => baNav.addEventListener(ev, e => e.stopPropagation(), { passive: true }));
+  document.getElementById('baPrev').addEventListener('click', () => renderCase(activeCase, activeIdx - 1));
+  document.getElementById('baNext').addEventListener('click', () => renderCase(activeCase, activeIdx + 1));
+}
 
 // ===== i18n (EN / ES) =====
 const ES = {
@@ -135,19 +148,10 @@ const ES = {
   'results.eyebrow': 'Pacientes reales · Resultados reales',
   'results.title': 'Pasa el cursor sobre la foto para <em>ver la diferencia</em>',
   'ba.before': 'Antes', 'ba.after': 'Después', 'ba.hint': 'Pasa el cursor o desliza',
-  'ba.tab1': '01 · Botox en Frente', 'ba.tab2': '02 · Microneedling',
+  'ba.tab1': 'Neurotoxinas', 'ba.tab2': 'Cellenis Derma PRP', 'ba.tab3': 'Relleno de Labios', 'ba.tab4': 'Microneedling',
   'ba.tag': 'Frente y líneas de expresión', 'ba.title': 'Neurotoxina en Frente (Botox)',
   'ba.desc': 'Aplicación precisa de neurotoxina que relaja los músculos de la frente para una piel lisa y descansada — conservando tu expresión natural.',
   'ba.p1': 'Líneas de la frente visiblemente más suaves', 'ba.p2': 'Expresión natural y descansada', 'ba.p3': 'Resultados completos en 2 semanas',
-  'gal.eyebrow': 'Galería Antes y Después', 'gal.title': 'Más <em>transformaciones reales</em>',
-  'gal.fAll': 'Todos (7)', 'gal.fCellenis': 'Cellenis Derma PRP', 'gal.fTox': 'Neurotoxinas', 'gal.fLips': 'Relleno de Labios',
-  'gal.c1': 'Rejuvenecimiento de ojeras y tercio medio',
-  'gal.c2': 'Patas de gallo, textura y luminosidad',
-  'gal.c3': 'Volumen en pómulos y suavizado ocular',
-  'gal.c4': 'Luminosidad facial y lifting natural',
-  'gal.c5': 'Volumen natural, hidratación y definición',
-  'gal.c6': 'Suavizado de entrecejo (líneas 11)',
-  'gal.c7': 'Líneas de expresión en frente',
   'services.eyebrow': 'Tratamientos', 'services.title': 'Diseñados para tu rostro, <em>tus metas</em>',
   'services.sub': 'Cada plan empieza con una consulta personalizada.',
   'from': 'desde',
@@ -194,66 +198,9 @@ function applyLang(l) {
   document.documentElement.lang = l;
   langBtn.textContent = l === 'es' ? 'EN' : 'ES';
   lang = l;
-  renderCase(activeCase);
+  renderCase(activeCase, activeIdx);
 }
 langBtn.addEventListener('click', () => applyLang(lang === 'en' ? 'es' : 'en'));
-
-// ===== Before & After Gallery Filters + Lightbox =====
-const galleryCards = Array.from(document.querySelectorAll('#baGallery .ba-card'));
-const filterBtns = document.querySelectorAll('.ba-filter');
-filterBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const f = btn.dataset.filter;
-    filterBtns.forEach(b => b.classList.toggle('active', b === btn));
-    galleryCards.forEach(card => {
-      card.classList.toggle('hidden', f !== 'all' && card.dataset.cat !== f);
-    });
-  });
-});
-
-const lb = document.getElementById('resultLightbox');
-if (lb && galleryCards.length) {
-  const lbImg = document.getElementById('lbImg');
-  const lbBadge = document.getElementById('lbBadge');
-  const lbText = document.getElementById('lbText');
-  let visibleCards = [];
-  let lbIdx = 0;
-
-  const showLb = idx => {
-    if (!visibleCards.length) return;
-    lbIdx = (idx + visibleCards.length) % visibleCards.length;
-    const card = visibleCards[lbIdx];
-    const img = card.querySelector('img');
-    lbImg.src = img.src;
-    lbImg.alt = img.alt;
-    lbBadge.textContent = card.querySelector('.ba-card-badge').textContent;
-    lbText.textContent = card.querySelector('figcaption p').textContent;
-  };
-  const openLb = card => {
-    visibleCards = galleryCards.filter(c => !c.classList.contains('hidden'));
-    showLb(visibleCards.indexOf(card));
-    lb.classList.add('open');
-    lb.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  };
-  const closeLb = () => {
-    lb.classList.remove('open');
-    lb.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  };
-
-  galleryCards.forEach(card => card.addEventListener('click', () => openLb(card)));
-  document.getElementById('lbClose').addEventListener('click', closeLb);
-  document.getElementById('lbPrev').addEventListener('click', () => showLb(lbIdx - 1));
-  document.getElementById('lbNext').addEventListener('click', () => showLb(lbIdx + 1));
-  lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
-  addEventListener('keydown', e => {
-    if (!lb.classList.contains('open')) return;
-    if (e.key === 'Escape') closeLb();
-    if (e.key === 'ArrowLeft') showLb(lbIdx - 1);
-    if (e.key === 'ArrowRight') showLb(lbIdx + 1);
-  });
-}
 
 // ===== Prototype Demo Links (no external redirects) =====
 const demoToast = document.getElementById('demoToast');

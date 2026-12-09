@@ -105,8 +105,10 @@
     </div>
 
     <div class="ba-tabs reveal" role="tablist" aria-label="Before and after cases">
-      <button class="ba-tab active" data-case="botox" data-i18n="ba.tab1">01 · Forehead Botox</button>
-      <button class="ba-tab" data-case="acne" data-i18n="ba.tab2">02 · Microneedling</button>
+      <button class="ba-tab active" data-case="tox" data-i18n="ba.tab1">Neurotoxins</button>
+      <button class="ba-tab" data-case="cellenis" data-i18n="ba.tab2">Cellenis Derma PRP</button>
+      <button class="ba-tab" data-case="lips" data-i18n="ba.tab3">Lip Filler</button>
+      <button class="ba-tab" data-case="acne" data-i18n="ba.tab4">Microneedling</button>
     </div>
 
     <div class="ba-wrap reveal">
@@ -119,6 +121,11 @@
         <span class="ba-label ba-label-r" data-i18n="ba.after">After</span>
         <div class="ba-handle"><span>‹ ›</span></div>
         <div class="ba-hint" data-i18n="ba.hint">Hover or drag</div>
+        <div class="ba-nav" id="baNav">
+          <button class="ba-arrow" id="baPrev" aria-label="Previous result">&#8249;</button>
+          <span class="ba-count" id="baCount">1 / 3</span>
+          <button class="ba-arrow" id="baNext" aria-label="Next result">&#8250;</button>
+        </div>
       </div>
       <div class="ba-info">
         <span class="ba-tag" id="baTag" data-i18n="ba.tag">Forehead & expression lines</span>
@@ -130,99 +137,6 @@
           <li id="baP3" data-i18n="ba.p3">Full results in 2 weeks</li>
         </ul>
         <a href="#" data-demo="1" class="btn btn-gold" data-i18n="cta.thisTreatment">I want this result</a>
-      </div>
-    </div>
-
-    <div class="ba-gallery-wrap reveal">
-      <div class="ba-gallery-head">
-        <p class="eyebrow" data-i18n="gal.eyebrow">Before &amp; After Gallery</p>
-        <h3 data-i18n-html="gal.title">More <em>real transformations</em></h3>
-      </div>
-
-      <div class="ba-filters" role="tablist" aria-label="Filter results by treatment">
-        <button class="ba-filter active" data-filter="all" data-i18n="gal.fAll">All (7)</button>
-        <button class="ba-filter" data-filter="cellenis" data-i18n="gal.fCellenis">Cellenis Derma PRP</button>
-        <button class="ba-filter" data-filter="neurotoxin" data-i18n="gal.fTox">Neurotoxins</button>
-        <button class="ba-filter" data-filter="lips" data-i18n="gal.fLips">Lip Filler</button>
-      </div>
-
-      <div class="ba-gallery" id="baGallery">
-        <figure class="ba-card" data-cat="cellenis">
-          <div class="ba-card-img">
-            <img src="assets/img/result_cellenis_1.jpg" alt="Cellenis Derma PRP before and after — under-eye and facial rejuvenation" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge">Cellenis Derma PRP</span>
-            <p data-i18n="gal.c1">Under-eye &amp; midface rejuvenation</p>
-          </figcaption>
-        </figure>
-
-        <figure class="ba-card" data-cat="cellenis">
-          <div class="ba-card-img">
-            <img src="assets/img/result_cellenis_2.jpg" alt="Cellenis Derma PRP before and after — crow's feet and skin radiance" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge">Cellenis Derma PRP</span>
-            <p data-i18n="gal.c2">Crow's feet, skin texture &amp; glow</p>
-          </figcaption>
-        </figure>
-
-        <figure class="ba-card" data-cat="cellenis">
-          <div class="ba-card-img">
-            <img src="assets/img/result_cellenis_3.jpg" alt="Cellenis Derma PRP before and after — cheek and eye area smoothing" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge">Cellenis Derma PRP</span>
-            <p data-i18n="gal.c3">Cheek volume &amp; eye area smoothing</p>
-          </figcaption>
-        </figure>
-
-        <figure class="ba-card" data-cat="cellenis">
-          <div class="ba-card-img">
-            <img src="assets/img/result_cellenis_4.jpg" alt="Cellenis Derma PRP before and after — full-face natural rejuvenation" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge">Cellenis Derma PRP</span>
-            <p data-i18n="gal.c4">Full-face radiance &amp; natural lift</p>
-          </figcaption>
-        </figure>
-
-        <figure class="ba-card" data-cat="lips">
-          <div class="ba-card-img">
-            <img src="assets/img/result_lips.jpg" alt="Lip Filler before and after — natural volume and definition" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge" data-i18n="svc.lipT">Lip Filler</span>
-            <p data-i18n="gal.c5">Natural volume, hydration &amp; definition</p>
-          </figcaption>
-        </figure>
-
-        <figure class="ba-card" data-cat="neurotoxin">
-          <div class="ba-card-img">
-            <img src="assets/img/result_glabella.jpg" alt="Neurotoxin before and after — frown lines (11s) smoothed" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge">Neurotoxins</span>
-            <p data-i18n="gal.c6">Frown lines (11s) smoothing</p>
-          </figcaption>
-        </figure>
-
-        <figure class="ba-card" data-cat="neurotoxin">
-          <div class="ba-card-img">
-            <img src="assets/img/result_forehead.jpg" alt="Neurotoxin before and after — smooth forehead lines" loading="lazy">
-            <span class="ba-card-zoom" aria-hidden="true">+</span>
-          </div>
-          <figcaption class="ba-card-meta">
-            <span class="ba-card-badge">Neurotoxins</span>
-            <p data-i18n="gal.c7">Forehead expression lines</p>
-          </figcaption>
-        </figure>
       </div>
     </div>
   </section>
@@ -428,19 +342,6 @@
   <a href="#" data-demo="1" class="float-call" aria-label="Call Vibella">
     <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>
   </a>
-
-  <div class="lightbox" id="resultLightbox" aria-hidden="true" role="dialog" aria-label="Before and after photo preview">
-    <button class="lb-close" id="lbClose" aria-label="Close">×</button>
-    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous">‹</button>
-    <div class="lb-content">
-      <img id="lbImg" src="" alt="">
-      <div class="lb-caption">
-        <span class="ba-card-badge" id="lbBadge"></span>
-        <p id="lbText"></p>
-      </div>
-    </div>
-    <button class="lb-nav lb-next" id="lbNext" aria-label="Next">›</button>
-  </div>
 
   <div class="demo-toast" id="demoToast" role="status" aria-live="polite"></div>
   <script src="js/main.js"></script>
