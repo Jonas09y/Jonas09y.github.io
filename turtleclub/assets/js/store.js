@@ -252,8 +252,8 @@
     if (!state.items.length) {
       body.innerHTML = `
         <div class="empty">
-          <img src="assets/img/mascot-sm.webp" alt="">
-          <p>Your basket is empty.<br>Pick a rank, crate key, or cosmetic to get started.</p>
+          <img src="assets/img/cat-bundles.webp" alt="">
+          <p>Your basket is empty.<br>Pick a rank, Scute pack, crate key, or cosmetic to get started.</p>
         </div>`;
     } else {
       body.innerHTML = state.items.map(it => {
