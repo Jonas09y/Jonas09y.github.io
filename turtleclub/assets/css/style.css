@@ -3,18 +3,19 @@
    Ocean / sunset theme. Dark cards, colored top tabs.
    ========================================================== */
 :root {
-  --bg: #071518;
-  --bg-2: #0a1d21;
-  --card: #10252a;
-  --card-2: #142e34;
-  --border: #1d3d44;
-  --border-2: #27525b;
-  --text: #eef8f6;
-  --muted: #9fbcb9;
-  --dim: #6f8f8c;
+  --bg: #08171b;
+  --bg-2: #0c2126;
+  --card: #10282e;
+  --card-2: #15333a;
+  --border: #1e444d;
+  --border-2: #2b5c66;
+  --text: #f4fbf8;
+  --muted: #aac7c2;
+  --dim: #759792;
   --teal: #2dd4bf;
   --teal-dark: #04403a;
   --sun: #ffc857;
+  --sand: #f6d89c;
   --sun-dark: #4a2c00;
   --coral: #fb7185;
   --coral-dark: #4c0519;
@@ -123,8 +124,9 @@ button { cursor: pointer; border: 0; background: none; }
 .hero::before {
   content: ""; position: absolute; inset: 0; z-index: -1;
   background:
-    linear-gradient(90deg, rgba(5, 18, 22, .92) 0%, rgba(5, 18, 22, .6) 45%, rgba(5, 18, 22, .1) 75%),
-    linear-gradient(180deg, rgba(5, 18, 22, .55) 0%, rgba(5, 18, 22, 0) 25%, rgba(7, 21, 24, 0) 70%, var(--bg) 100%);
+    linear-gradient(90deg, rgba(8, 23, 27, .90) 0%, rgba(12, 29, 32, .62) 48%, rgba(28, 22, 14, .18) 80%),
+    radial-gradient(900px 480px at 78% 35%, rgba(255, 196, 92, .16), transparent 65%),
+    linear-gradient(180deg, rgba(8, 23, 27, .55) 0%, rgba(8, 23, 27, 0) 26%, rgba(8, 23, 27, 0) 68%, var(--bg) 100%);
 }
 .hero .topnav { position: absolute; inset: 0 0 auto; }
 .hero-body { flex: 1; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: 30px; padding: 120px 0 70px; }
@@ -160,15 +162,17 @@ button { cursor: pointer; border: 0; background: none; }
 .feature h3 { font-size: 1.3rem; margin-bottom: 6px; }
 .feature p { color: var(--muted); font-size: .92rem; }
 
-/* How to join */
-.join-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-.join-card h3 { display: flex; align-items: center; gap: 10px; font-size: 1.5rem; margin-bottom: 18px; }
-.join-card .platform-tag { font-family: var(--sans); font-size: .7rem; font-weight: 800; letter-spacing: 1px; padding: 4px 10px; border-radius: 20px; background: rgba(45, 212, 191, .15); color: var(--teal); }
-.join-card.tab-sun .platform-tag { background: rgba(255, 200, 87, .15); color: var(--sun); }
-.steps { list-style: none; counter-reset: s; display: grid; gap: 14px; }
-.steps li { counter-increment: s; display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; color: var(--muted); font-size: .93rem; }
-.steps li::before { content: counter(s); width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--card-2); border: 1.5px solid var(--border-2); color: var(--text); font-weight: 800; }
-.steps code { font-family: ui-monospace, Consolas, monospace; color: var(--text); background: rgba(255,255,255,.07); padding: 2px 7px; border-radius: 6px; font-size: .88rem; }
+/* Rank progression showcase */
+.ranks-split { display: grid; grid-template-columns: .9fr 1.1fr; gap: 20px; }
+.rank-ladder { display: flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 20px; }
+.rank-pill {
+  display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 10px;
+  background: var(--card-2); border: 1.5px solid var(--border-2); font-weight: 700; font-size: .88rem;
+}
+.rank-pill i { width: 10px; height: 10px; border-radius: 3px; background: var(--rc, var(--teal)); display: inline-block; }
+.rank-arrow { color: var(--dim); font-weight: 800; align-self: center; font-size: .85rem; }
+.menu-tags { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 22px; }
+.menu-tags span { padding: 7px 14px; border-radius: 30px; background: rgba(246, 216, 156, .08); border: 1px solid rgba(246, 216, 156, .24); color: var(--sand); font-size: .82rem; font-weight: 600; }
 
 /* FAQ */
 .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
@@ -439,7 +443,7 @@ button { cursor: pointer; border: 0; background: none; }
   .navlinks a:hover { background: var(--card); }
   .navlinks.open { opacity: 1; pointer-events: auto; transform: none; }
   .burger { display: block; }
-  .features, .join-grid, .store-grid-2, .foot-cols { grid-template-columns: 1fr; }
+  .features, .ranks-split, .store-grid-2, .foot-cols { grid-template-columns: 1fr; }
   .tile, .tile:nth-child(n+3) { grid-column: span 6; min-height: 140px; }
   .tile img { width: 96px; height: 96px; }
   .recent { grid-template-columns: repeat(3, 1fr); }

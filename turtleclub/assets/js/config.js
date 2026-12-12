@@ -9,7 +9,7 @@ window.TC_CONFIG = Object.freeze({
   serverIp: "play.turtleclubmc.net",
   bedrockPort: 19132,
   version: "Java & Bedrock 1.21+",
-  discordUrl: "https://discord.gg/turtleclub",
+  discordUrl: "https://discord.gg/GKmPrWDnz2",
   supportEmail: "support@turtleclubmc.net",
   currency: "USD",
   locale: "en-US",

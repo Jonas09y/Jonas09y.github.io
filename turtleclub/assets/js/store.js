@@ -10,18 +10,18 @@
 
   const CAT_ART = {
     ranks: "assets/img/cat-ranks.webp",
+    scutes: "assets/img/cat-support.webp",
     keys: "assets/img/cat-keys.webp",
     cosmetics: "assets/img/cat-cosmetics.webp",
-    bundles: "assets/img/cat-bundles.webp",
-    support: "assets/img/cat-support.webp"
+    bundles: "assets/img/cat-bundles.webp"
   };
 
   const CAT_VARIANT = {
     ranks: "teal",
+    scutes: "coral",
     keys: "sun",
     cosmetics: "teal",
-    bundles: "sun",
-    support: "coral"
+    bundles: "sun"
   };
 
   const FALLBACK_HEAD = "data:image/svg+xml," + encodeURIComponent(
@@ -517,7 +517,7 @@
       banner.querySelector("span").textContent = "Checkout was cancelled. Your basket items are still saved if you'd like to try again.";
     } else if (!TBX.isLive()) {
       banner.hidden = false;
-      banner.querySelector("span").innerHTML = "<b>Store Preview Mode:</b> Sample EULA-compliant catalog. Connect your Tebex Headless public token in <code>config.js</code> to enable live checkout.";
+      banner.querySelector("span").innerHTML = "<b>Store Preview Mode:</b> Live Tebex Headless API ready. Add your Tebex public token in <code>config.js</code> to activate real checkout.";
     }
   }
 
