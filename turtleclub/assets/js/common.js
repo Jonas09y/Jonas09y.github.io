@@ -81,16 +81,20 @@
     const burger = document.getElementById("burger");
     const links = document.getElementById("navlinks");
     if (!burger || !links) return;
-    burger.addEventListener("click", () => {
+    const close = () => {
+      links.classList.remove("open");
+      burger.setAttribute("aria-expanded", "false");
+    };
+    burger.addEventListener("click", e => {
+      e.stopPropagation();
       const open = links.classList.toggle("open");
       burger.setAttribute("aria-expanded", String(open));
     });
-    links.querySelectorAll("a").forEach(a => {
-      a.addEventListener("click", () => {
-        links.classList.remove("open");
-        burger.setAttribute("aria-expanded", "false");
-      });
+    links.querySelectorAll("a").forEach(a => a.addEventListener("click", close));
+    document.addEventListener("click", e => {
+      if (links.classList.contains("open") && !links.contains(e.target) && !burger.contains(e.target)) close();
     });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
   }
 
   function initReveal() {
