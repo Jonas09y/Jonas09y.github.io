@@ -89,8 +89,8 @@ button { cursor: pointer; border: 0; background: none; }
 .brand img { width: 38px; height: 38px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0,0,0,.4)); }
 .brand span { color: var(--teal); }
 .navlinks { display: flex; align-items: center; gap: 26px; font-weight: 600; font-size: .9rem; }
-.navlinks a { color: var(--muted); transition: color .2s; }
-.navlinks a:hover, .navlinks a.active { color: var(--text); }
+.navlinks a:not(.btn) { color: var(--muted); transition: color .2s; }
+.navlinks a:not(.btn):hover, .navlinks a:not(.btn).active { color: var(--text); }
 .nav-back { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: .9rem; color: var(--muted); }
 .nav-back:hover { color: var(--text); }
 .nav-back svg { width: 16px; height: 16px; }
