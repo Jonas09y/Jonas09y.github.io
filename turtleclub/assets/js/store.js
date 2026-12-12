@@ -20,8 +20,8 @@
     ranks: "teal",
     scutes: "coral",
     keys: "sun",
-    cosmetics: "teal",
-    bundles: "sun"
+    cosmetics: "violet",
+    bundles: "emerald"
   };
 
   const FALLBACK_HEAD = "data:image/svg+xml," + encodeURIComponent(
