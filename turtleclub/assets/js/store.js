@@ -328,14 +328,19 @@
     if (summary) {
       const lines = state.items.map(it => {
         const p = getPkg(it.id);
-        return p ? `<li>${esc(it.qty)}× <b>${esc(p.name)}</b> — ${esc(formatMoney(effectivePrice(p) * it.qty))}</li>` : "";
+        return p
+          ? `<li><span>${esc(it.qty)}× <b>${esc(p.name)}</b></span><span>${esc(formatMoney(effectivePrice(p) * it.qty))}</span></li>`
+          : "";
       }).join("");
       summary.innerHTML = `
-        <p style="color:var(--muted);font-size:.9rem;margin-bottom:12px">
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:10px">
           Delivering to <b style="color:var(--text)">${esc(state.username)}</b> (${esc(state.platform === "bedrock" ? "Bedrock" : "Java")})
         </p>
-        <ul class="perk-list" style="margin:10px 0 16px">${lines}</ul>
-        <p style="font-weight:800;font-size:1.1rem;margin-bottom:14px">Total: ${esc(formatMoney(cartSubtotal()))} ${esc(CFG.currency || "USD")}</p>
+        <ul class="order-lines">${lines}</ul>
+        <p style="display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:1.12rem;margin-bottom:14px">
+          <span>Total</span>
+          <span>${esc(formatMoney(cartSubtotal()))} ${esc(CFG.currency || "USD")}</span>
+        </p>
         <p style="color:var(--muted);font-size:.84rem;background:rgba(45,212,191,.08);border-left:3px solid var(--teal);padding:10px 12px;border-radius:6px">
           <b>Demo preview:</b> No payment is taken here. Once your Tebex Headless public token is added in <code>config.js</code>, this button creates a real Tebex basket and redirects directly to <b>checkout.tebex.io</b>.
         </p>`;
@@ -431,7 +436,7 @@
     $("#pkgModalTitle").textContent = pkg.name;
     $("#pkgModalSub").textContent = pkg.short || "";
     $("#pkgModalPrice").textContent = `${formatMoney(price)} ${CFG.currency || "USD"}`;
-    $("#pkgModalPerks").innerHTML = (pkg.perks || []).map(k => `<li>${esc(k)}</li>`).join("");
+    $("#pkgModalPerks").innerHTML = (pkg.perks || []).map(k => `<li><span>${esc(k)}</span></li>`).join("");
     const addBtn = $("#pkgModalAdd");
     addBtn.onclick = () => {
       closeAllModals();
