@@ -24,8 +24,8 @@ window.TC_CONFIG = Object.freeze({
   // mode "demo"  -> uses local sample data (assets/js/store-data.js), checkout is simulated.
   // mode "live"  -> uses Tebex Headless API with the public token below.
   tebex: {
-    mode: "demo",
-    publicToken: "",                      // e.g. "t8xx-0000000000000000000000000000"
+    mode: "demo",                         // switch to "live" once packages are created in Tebex
+    publicToken: "15jy1-7cd8f91f423648722f822507930b2b2cb91e000a",
     apiBase: "https://headless.tebex.io/api",
     completeUrl: "https://jonasbuilds.me/turtleclub/store.html?status=complete",
     cancelUrl: "https://jonasbuilds.me/turtleclub/store.html?status=cancel"

@@ -18,14 +18,14 @@ window.TC_DEMO_DATA = {
   ],
   packages: [
     // ---------- Paid Ranks (Squid -> Dolphin -> Guardian -> Turtle Master) ----------
-    { id: 101, category: 1, name: "Squid", price: 14.99, tier: 1, color: "#5eead4",
+    { id: 101, category: 1, name: "Squid", price: 14.99, tier: 1, color: "#5eead4", image: "assets/img/rank-squid.webp",
       short: "Great starter paid rank with 5 homes, 4 vaults, and 40 chest shops.",
       perks: [
         "5 Set Homes & 12 Auction House Listings",
         "4 Player Vaults & 40 Chest Shops",
         "Access to /craft, /feed, /heal & /ec"
       ] },
-    { id: 102, category: 1, name: "Dolphin", price: 29.99, tier: 2, color: "#38bdf8", popular: true,
+    { id: 102, category: 1, name: "Dolphin", price: 29.99, tier: 2, color: "#38bdf8", popular: true, image: "assets/img/rank-dolphin.webp",
       short: "Most popular rank with 8 vaults, 60 chest shops, /glow & a Seaweed key.",
       perks: [
         "8 Set Homes & 14 Auction House Listings",
@@ -33,7 +33,7 @@ window.TC_DEMO_DATA = {
         "Access to /craft, /ptime, /feed, /glow, /heal & /ec",
         "1× Seaweed Crate Key included"
       ] },
-    { id: 103, category: 1, name: "Guardian", price: 49.99, tier: 3, color: "#f59e0b", sale: 0.15,
+    { id: 103, category: 1, name: "Guardian", price: 49.99, tier: 3, color: "#f59e0b", sale: 0.15, image: "assets/img/rank-guardian.webp",
       short: "10 vaults, 6 player warps, 80 chest shops, /nick, /anvil & 3 Seaweed keys.",
       perks: [
         "10 Set Homes & 16 Auction House Listings",
@@ -41,7 +41,7 @@ window.TC_DEMO_DATA = {
         "Access to /craft, /glow, /anvil, /ptime, /nick, /heal, /near & /ec",
         "3× Seaweed Crate Keys included"
       ] },
-    { id: 104, category: 1, name: "Turtle Master", price: 79.99, tier: 4, color: "#4ade80",
+    { id: 104, category: 1, name: "Turtle Master", price: 79.99, tier: 4, color: "#4ade80", image: "assets/img/rank-turtle-master.webp",
       short: "Top server rank with INFINITE fly time, 15 vaults, 120 shops & 5 Seaweed keys.",
       perks: [
         "INFINITE Fly Time",

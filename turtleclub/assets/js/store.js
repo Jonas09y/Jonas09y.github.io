@@ -12,14 +12,23 @@
     ranks: "assets/img/cat-ranks.webp",
     scutes: "assets/img/cat-support.webp",
     keys: "assets/img/cat-keys.webp",
+    "crate-keys": "assets/img/cat-keys.webp",
     cosmetics: "assets/img/cat-cosmetics.webp",
     bundles: "assets/img/cat-bundles.webp"
+  };
+
+  const RANK_ART = {
+    squid: "assets/img/rank-squid.webp",
+    dolphin: "assets/img/rank-dolphin.webp",
+    guardian: "assets/img/rank-guardian.webp",
+    "turtle master": "assets/img/rank-turtle-master.webp"
   };
 
   const CAT_VARIANT = {
     ranks: "teal",
     scutes: "coral",
     keys: "sun",
+    "crate-keys": "sun",
     cosmetics: "violet",
     bundles: "emerald"
   };
@@ -138,8 +147,10 @@
       const hasSale = Boolean(p.sale && p.sale > 0 && p.sale < 1);
       const hasValue = Boolean(p.value && p.value > finalPrice);
       const color = p.color || "#2dd4bf";
-      const artHtml = p.image
-        ? `<img src="${esc(p.image)}" alt="${esc(p.name)}" loading="lazy">`
+      const rankFallback = RANK_ART[(p.name || "").trim().toLowerCase()];
+      const artImg = p.image || rankFallback || "";
+      const artHtml = artImg
+        ? `<img src="${esc(artImg)}" alt="${esc(p.name)}" loading="lazy">`
         : p.tier
           ? `<div class="rank-gem">${esc(p.name.charAt(0))}</div>`
           : `<img src="${esc(catArt)}" alt="" loading="lazy">`;

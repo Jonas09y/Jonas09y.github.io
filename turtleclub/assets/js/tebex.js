@@ -79,13 +79,20 @@
         description: c.description ? c.description.replace(/<[^>]*>/g, "") : ""
       });
       (c.packages || []).forEach(p => {
+        const cleanLines = (p.description || "")
+          .replace(/<\/(p|li|div|h[1-6])>/gi, "\n")
+          .replace(/<br\s*\/?>/gi, "\n")
+          .replace(/<[^>]*>/g, "")
+          .split("\n")
+          .map(s => s.replace(/^[\s•\-*]+/, "").trim())
+          .filter(Boolean);
         packages.push({
           id: p.id,
           category: c.id,
           name: p.name,
           price: Number(p.total_price ?? p.base_price ?? 0),
-          short: p.description ? p.description.replace(/<[^>]*>/g, "").slice(0, 120) : "",
-          perks: p.description ? p.description.replace(/<[^>]*>/g, "\n").split("\n").map(s => s.trim()).filter(Boolean).slice(0, 6) : [],
+          short: cleanLines[0] ? cleanLines[0].slice(0, 120) : "",
+          perks: cleanLines.slice(0, 10),
           image: p.image || ""
         });
       });
