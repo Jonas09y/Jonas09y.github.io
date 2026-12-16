@@ -67,14 +67,31 @@
       };
     }
 
+    const STYLE_MAP = {
+      squid: { color: "#5eead4" },
+      dolphin: { color: "#38bdf8", popular: true },
+      guardian: { color: "#f59e0b" },
+      "turtle master": { color: "#4ade80" },
+      "750 scutes": { color: "#86efac" },
+      "1,800 scutes": { color: "#2dd4bf" },
+      "3,500 scutes": { color: "#ffc857", popular: true },
+      "6,500 scutes": { color: "#fb923c" },
+      "10,000 scutes": { color: "#fb7185" },
+      "cosmetic crate key": { color: "#c084fc" },
+      "seaweed crate key": { color: "#2dd4bf", popular: true },
+      "sponge crate key": { color: "#fbbf24" },
+      "limited edition crate key": { color: "#fb7185" }
+    };
+
     const res = await api("/categories?includePackages=1", { method: "GET" });
     const rawCats = Array.isArray(res.data) ? res.data : [];
     const categories = [];
     const packages = [];
     rawCats.forEach(c => {
+      const slug = (c.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
       categories.push({
         id: c.id,
-        slug: (c.name || "").toLowerCase().replace(/[^a-z0-9]+/g, "-"),
+        slug,
         name: c.name,
         description: c.description ? c.description.replace(/<[^>]*>/g, "") : ""
       });
@@ -83,22 +100,27 @@
           .replace(/<\/(p|li|div|h[1-6])>/gi, "\n")
           .replace(/<br\s*\/?>/gi, "\n")
           .replace(/<[^>]*>/g, "")
-          .split("\n")
+          .split(/\n|,\s*(?=[A-Z0-9/])/)
           .map(s => s.replace(/^[\s•\-*]+/, "").trim())
           .filter(Boolean);
+        const key = (p.name || "").trim().toLowerCase();
+        const meta = STYLE_MAP[key] || {};
         packages.push({
           id: p.id,
           category: c.id,
           name: p.name,
           price: Number(p.total_price ?? p.base_price ?? 0),
-          short: cleanLines[0] ? cleanLines[0].slice(0, 120) : "",
+          short: (p.description || "").replace(/<[^>]*>/g, "").trim().slice(0, 120),
           perks: cleanLines.slice(0, 10),
-          image: p.image || ""
+          image: p.image || "",
+          color: meta.color || "#2dd4bf",
+          popular: Boolean(meta.popular)
         });
       });
     });
 
-    return { mode: "live", categories, packages, recent: [], topCustomer: null };
+    const demo = window.TC_DEMO_DATA || {};
+    return { mode: "live", categories, packages, recent: demo.recent || [], topCustomer: demo.topCustomer || null };
   }
 
   function validateCheckoutUrl(url) {
