@@ -269,7 +269,7 @@ button { cursor: pointer; border: 0; background: none; }
 .notice.ok svg { color: var(--green); }
 .notice[hidden] { display: none; }
 
-.tiles { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; margin-top: 22px; }
+.tiles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
 .tile {
   --t1: #0e9f95; --t2: #0a5b60; --tb: #2dd4bf; --tg: rgba(45, 212, 191, .38);
   position: relative; min-height: 176px; display: flex; align-items: center; justify-content: space-between;
@@ -499,6 +499,7 @@ button { cursor: pointer; border: 0; background: none; }
   .sh-left { justify-content: center; order: 2; }
   .sh-logo { order: 1; margin: -50px auto 0; width: 290px; }
   .sh-right { justify-content: center; order: 3; }
+  .tiles { grid-template-columns: 1fr; }
   .promo { grid-template-columns: 1fr; }
   .promo-art { border-right: 0; border-bottom: 2px solid var(--border); min-height: 200px; }
   .recent { grid-template-columns: repeat(5, 1fr); }

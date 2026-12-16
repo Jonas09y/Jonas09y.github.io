@@ -6,13 +6,11 @@
 window.TC_DEMO_DATA = {
   categories: [
     { id: 1, slug: "ranks", name: "Ranks", icon: "crown",
-      description: "Lifetime paid ranks: Squid, Dolphin, Guardian, and Turtle Master. Unlock homes, vaults, chest shops, commands, Seaweed keys, and infinite flight." },
+      description: "Lifetime paid ranks: Squid, Dolphin, Guardian, and Turtle Master. Unlock homes, vaults, chest shops, commands, and infinite flight." },
     { id: 2, slug: "scutes", name: "Scutes", icon: "heart",
       description: "Spend Scutes in our custom Scute Shop for flight time, claim blocks, extra homes, cosmetics, spawners, vouchers, and more." },
     { id: 3, slug: "crate-keys", name: "Crate Keys", icon: "key",
-      description: "Open Cosmetic, Seaweed, Sponge, and Limited Edition Crates at /warp crates for custom armor & tools, spawners, flight time, claim blocks, and Scutes." },
-    { id: 4, slug: "cosmetics", name: "Cosmetics", icon: "sparkle",
-      description: "Customize your look with wings, chat tags, hats, player glows, nicknames, heads, and item reskins." }
+      description: "Open Cosmetic, Seaweed, Sponge, and Limited Edition Crates at /warp crates for custom armor & tools, cosmetics, spawners, flight time, and Scutes." }
   ],
   packages: [
     // ---------- Paid Ranks (Squid -> Dolphin -> Guardian -> Turtle Master) ----------
@@ -24,29 +22,26 @@ window.TC_DEMO_DATA = {
         "Access to /craft, /feed, /heal & /ec"
       ] },
     { id: 102, category: 1, name: "Dolphin", price: 14.99, tier: 2, color: "#38bdf8", popular: true, image: "assets/img/rank-dolphin.webp",
-      short: "Most popular rank with 8 vaults, 60 chest shops, /glow & a Seaweed key.",
+      short: "Most popular rank with 8 vaults, 60 chest shops, /ptime & /glow.",
       perks: [
         "8 Set Homes & 14 Auction House Listings",
         "8 Player Vaults & 60 Chest Shops",
-        "Access to /craft, /ptime, /feed, /glow, /heal & /ec",
-        "1× Seaweed Crate Key included"
+        "Access to /craft, /ptime, /feed, /glow, /heal & /ec"
       ] },
     { id: 103, category: 1, name: "Guardian", price: 24.99, tier: 3, color: "#f59e0b", image: "assets/img/rank-guardian.webp",
-      short: "10 vaults, 6 player warps, 80 chest shops, /nick, /anvil & 3 Seaweed keys.",
+      short: "10 vaults, 6 player warps, 80 chest shops, /nick, /anvil & /near.",
       perks: [
         "10 Set Homes & 16 Auction House Listings",
         "10 Player Vaults, 6 Player Warps & 80 Chest Shops",
-        "Access to /craft, /glow, /anvil, /ptime, /nick, /heal, /near & /ec",
-        "3× Seaweed Crate Keys included"
+        "Access to /craft, /glow, /anvil, /ptime, /nick, /heal, /near & /ec"
       ] },
     { id: 104, category: 1, name: "Turtle Master", price: 34.99, tier: 4, color: "#4ade80", image: "assets/img/rank-turtle-master.webp",
-      short: "Top server rank with INFINITE fly time, 15 vaults, 120 shops & 5 Seaweed keys.",
+      short: "Top server rank with INFINITE fly time, 15 vaults, 120 shops & all perk commands.",
       perks: [
         "INFINITE Fly Time",
         "12 Set Homes & 20 Auction House Listings",
         "15 Player Vaults, 8 Player Warps & 120 Chest Shops",
-        "Access to /smelt, /craft, /ptime, /anvil, /feed, /repair, /near, /enderchest, /nick, /heal & /glow",
-        "5× Seaweed Crate Keys included"
+        "Access to /smelt, /craft, /ptime, /anvil, /feed, /repair, /near, /enderchest, /nick, /heal & /glow"
       ] },
 
     // ---------- Scutes (Custom Scute Shop Currency) ----------
@@ -97,21 +92,7 @@ window.TC_DEMO_DATA = {
         "Seasonal exclusive gear, collectibles & cosmetics",
         "High-tier Scute drops, Spawners & rare tags",
         "Available only during the current season"
-      ] },
-
-    // ---------- Cosmetics ----------
-    { id: 301, category: 4, name: "Wings & Reskins Pack", price: 6.99, color: "#fdba74", popular: true,
-      short: "Custom animated wings plus exclusive item reskins.",
-      perks: ["Animated tropical wings", "Custom tool & weapon reskins", "Toggle anytime in-game"] },
-    { id: 302, category: 4, name: "Chat Tags & Hats", price: 4.99, color: "#5eead4",
-      short: "Express yourself with custom chat tags and wearable hats.",
-      perks: ["Exclusive chat tags", "Wearable cosmetic hats", "Works alongside your armor"] },
-    { id: 303, category: 4, name: "Player Glows & Nickname", price: 3.99, color: "#f9a8d4",
-      short: "Stand out with colorful player glows and custom nicknames.",
-      perks: ["Player glow outline colors", "Custom /nick formatting", "Toggle anytime"] },
-    { id: 304, category: 4, name: "Decorative Heads Pack", price: 3.49, color: "#a78bfa",
-      short: "Access decorative heads for your base and chest shops.",
-      perks: ["Access to /heads decorative catalog", "Great for builds, towns & shops"] }
+      ] }
   ],
   recent: [
     { user: "ShellShocked", item: "Turtle Master", ago: "4m" },
