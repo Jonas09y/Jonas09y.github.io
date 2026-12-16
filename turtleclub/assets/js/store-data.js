@@ -14,28 +14,28 @@ window.TC_DEMO_DATA = {
   ],
   packages: [
     // ---------- Paid Ranks (Squid -> Dolphin -> Guardian -> Turtle Master) ----------
-    { id: 101, category: 1, name: "Squid", price: 7.99, tier: 1, color: "#5eead4", image: "assets/img/rank-squid.webp",
+    { id: 101, category: 1, name: "Squid", price: 9.99, tier: 1, color: "#5eead4", image: "assets/img/rank-squid.webp",
       short: "Great starter paid rank with 5 homes, 4 vaults, and 40 chest shops.",
       perks: [
         "5 Set Homes & 12 Auction House Listings",
         "4 Player Vaults & 40 Chest Shops",
         "Access to /craft, /feed, /heal & /ec"
       ] },
-    { id: 102, category: 1, name: "Dolphin", price: 14.99, tier: 2, color: "#38bdf8", popular: true, image: "assets/img/rank-dolphin.webp",
+    { id: 102, category: 1, name: "Dolphin", price: 24.99, tier: 2, color: "#38bdf8", popular: true, image: "assets/img/rank-dolphin.webp",
       short: "Most popular rank with 8 vaults, 60 chest shops, /ptime & /glow.",
       perks: [
         "8 Set Homes & 14 Auction House Listings",
         "8 Player Vaults & 60 Chest Shops",
         "Access to /craft, /ptime, /feed, /glow, /heal & /ec"
       ] },
-    { id: 103, category: 1, name: "Guardian", price: 24.99, tier: 3, color: "#f59e0b", image: "assets/img/rank-guardian.webp",
+    { id: 103, category: 1, name: "Guardian", price: 39.99, tier: 3, color: "#f59e0b", image: "assets/img/rank-guardian.webp",
       short: "10 vaults, 6 player warps, 80 chest shops, /nick, /anvil & /near.",
       perks: [
         "10 Set Homes & 16 Auction House Listings",
         "10 Player Vaults, 6 Player Warps & 80 Chest Shops",
         "Access to /craft, /glow, /anvil, /ptime, /nick, /heal, /near & /ec"
       ] },
-    { id: 104, category: 1, name: "Turtle Master", price: 34.99, tier: 4, color: "#4ade80", image: "assets/img/rank-turtle-master.webp",
+    { id: 104, category: 1, name: "Turtle Master", price: 54.99, tier: 4, color: "#4ade80", image: "assets/img/rank-turtle-master.webp",
       short: "Top server rank with INFINITE fly time, 15 vaults, 120 shops & all perk commands.",
       perks: [
         "INFINITE Fly Time",
@@ -45,19 +45,19 @@ window.TC_DEMO_DATA = {
       ] },
 
     // ---------- Scutes (Custom Scute Shop Currency) ----------
-    { id: 501, category: 2, name: "750 Scutes", price: 4.99, color: "#86efac",
+    { id: 501, category: 2, name: "750 Scutes", price: 9.99, color: "#86efac",
       short: "Spend in the custom Scute Shop on perks, flight & upgrades.",
       perks: ["750 Scutes delivered instantly", "Redeemable in our custom Scute Shop", "Stackable with vote & crate Scutes"] },
-    { id: 502, category: 2, name: "1,800 Scutes", price: 9.99, color: "#2dd4bf",
+    { id: 502, category: 2, name: "1,800 Scutes", price: 19.99, color: "#2dd4bf",
       short: "Great value pack for Scute Shop upgrades & perks.",
       perks: ["1,800 Scutes delivered instantly", "Redeemable across all Scute Shop tiers", "Instant automatic delivery"] },
-    { id: 503, category: 2, name: "3,500 Scutes", price: 19.99, color: "#ffc857", popular: true,
+    { id: 503, category: 2, name: "3,500 Scutes", price: 34.99, color: "#ffc857", popular: true,
       short: "Most popular Scute pack for major shop upgrades.",
       perks: ["3,500 Scutes delivered instantly", "Great for claim blocks, flight time & spawners", "Instant automatic delivery"] },
-    { id: 504, category: 2, name: "6,500 Scutes", price: 34.99, color: "#fb923c",
+    { id: 504, category: 2, name: "6,500 Scutes", price: 54.99, color: "#fb923c",
       short: "Heavy Scute stash for serious builders & grinders.",
       perks: ["6,500 Scutes delivered instantly", "Unlock high-tier Scute Shop items & boosters", "Instant automatic delivery"] },
-    { id: 505, category: 2, name: "10,000 Scutes", price: 49.99, color: "#fb7185",
+    { id: 505, category: 2, name: "10,000 Scutes", price: 79.99, color: "#fb7185",
       short: "Maximum Scute vault with the best value per dollar.",
       perks: ["10,000 Scutes delivered instantly", "Best value per dollar in the store", "Instant automatic delivery"] },
 
