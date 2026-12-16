@@ -263,7 +263,7 @@
     if (!state.items.length) {
       body.innerHTML = `
         <div class="empty">
-          <img src="assets/img/cat-bundles.webp" alt="">
+          <img src="assets/img/cat-ranks.webp" alt="">
           <p>Your basket is empty.<br>Pick a rank, Scute pack, crate key, or cosmetic to get started.</p>
         </div>`;
     } else {
@@ -582,8 +582,8 @@
     $("#consentCheck")?.addEventListener("change", renderDrawer);
     $("#btnCheckout")?.addEventListener("click", handleCheckout);
     $("#promoBtn")?.addEventListener("click", () => {
-      const bundles = catalog.categories.find(c => c.slug === "bundles") || catalog.categories[0];
-      if (bundles) selectCategory(bundles.id, true);
+      const ranks = catalog.categories.find(c => c.slug === "ranks") || catalog.categories[0];
+      if (ranks) selectCategory(ranks.id, true);
     });
 
     try {

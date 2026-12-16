@@ -1,7 +1,7 @@
 /* ==========================================================
    Turtle Club MC — Store Catalogue (Demo / Tebex-Ready)
    Mirrors the Tebex Headless API shape (categories -> packages)
-   using the server's exact ranks, crates, Scutes, and cosmetics.
+   using the server's exact ranks, Scutes, crate keys, and cosmetics.
    ========================================================== */
 window.TC_DEMO_DATA = {
   categories: [
@@ -9,23 +9,21 @@ window.TC_DEMO_DATA = {
       description: "Lifetime paid ranks: Squid, Dolphin, Guardian, and Turtle Master. Unlock homes, vaults, chest shops, commands, Seaweed keys, and infinite flight." },
     { id: 2, slug: "scutes", name: "Scutes", icon: "heart",
       description: "Spend Scutes in our custom Scute Shop for flight time, claim blocks, extra homes, cosmetics, spawners, vouchers, and more." },
-    { id: 3, slug: "keys", name: "Crate Keys", icon: "key",
-      description: "Open Vote, Seaweed, and Sponge Crates at /warp crates for custom armor & tools, spawners, flight time, claim blocks, money satchels, and Scutes." },
+    { id: 3, slug: "crate-keys", name: "Crate Keys", icon: "key",
+      description: "Open Cosmetic, Seaweed, Sponge, and Limited Edition Crates at /warp crates for custom armor & tools, spawners, flight time, claim blocks, and Scutes." },
     { id: 4, slug: "cosmetics", name: "Cosmetics", icon: "sparkle",
-      description: "Customize your look with wings, chat tags, hats, player glows, nicknames, heads, and item reskins." },
-    { id: 5, slug: "bundles", name: "Bundles", icon: "gift",
-      description: "Best-value packs combining lifetime ranks, Scutes, Seaweed & Sponge crate keys, and cosmetics." }
+      description: "Customize your look with wings, chat tags, hats, player glows, nicknames, heads, and item reskins." }
   ],
   packages: [
     // ---------- Paid Ranks (Squid -> Dolphin -> Guardian -> Turtle Master) ----------
-    { id: 101, category: 1, name: "Squid", price: 14.99, tier: 1, color: "#5eead4", image: "assets/img/rank-squid.webp",
+    { id: 101, category: 1, name: "Squid", price: 7.99, tier: 1, color: "#5eead4", image: "assets/img/rank-squid.webp",
       short: "Great starter paid rank with 5 homes, 4 vaults, and 40 chest shops.",
       perks: [
         "5 Set Homes & 12 Auction House Listings",
         "4 Player Vaults & 40 Chest Shops",
         "Access to /craft, /feed, /heal & /ec"
       ] },
-    { id: 102, category: 1, name: "Dolphin", price: 29.99, tier: 2, color: "#38bdf8", popular: true, image: "assets/img/rank-dolphin.webp",
+    { id: 102, category: 1, name: "Dolphin", price: 14.99, tier: 2, color: "#38bdf8", popular: true, image: "assets/img/rank-dolphin.webp",
       short: "Most popular rank with 8 vaults, 60 chest shops, /glow & a Seaweed key.",
       perks: [
         "8 Set Homes & 14 Auction House Listings",
@@ -33,7 +31,7 @@ window.TC_DEMO_DATA = {
         "Access to /craft, /ptime, /feed, /glow, /heal & /ec",
         "1× Seaweed Crate Key included"
       ] },
-    { id: 103, category: 1, name: "Guardian", price: 49.99, tier: 3, color: "#f59e0b", sale: 0.15, image: "assets/img/rank-guardian.webp",
+    { id: 103, category: 1, name: "Guardian", price: 24.99, tier: 3, color: "#f59e0b", image: "assets/img/rank-guardian.webp",
       short: "10 vaults, 6 player warps, 80 chest shops, /nick, /anvil & 3 Seaweed keys.",
       perks: [
         "10 Set Homes & 16 Auction House Listings",
@@ -41,7 +39,7 @@ window.TC_DEMO_DATA = {
         "Access to /craft, /glow, /anvil, /ptime, /nick, /heal, /near & /ec",
         "3× Seaweed Crate Keys included"
       ] },
-    { id: 104, category: 1, name: "Turtle Master", price: 79.99, tier: 4, color: "#4ade80", image: "assets/img/rank-turtle-master.webp",
+    { id: 104, category: 1, name: "Turtle Master", price: 34.99, tier: 4, color: "#4ade80", image: "assets/img/rank-turtle-master.webp",
       short: "Top server rank with INFINITE fly time, 15 vaults, 120 shops & 5 Seaweed keys.",
       perks: [
         "INFINITE Fly Time",
@@ -52,43 +50,53 @@ window.TC_DEMO_DATA = {
       ] },
 
     // ---------- Scutes (Custom Scute Shop Currency) ----------
-    { id: 501, category: 2, name: "500 Scutes", price: 4.99, color: "#86efac",
+    { id: 501, category: 2, name: "750 Scutes", price: 4.99, color: "#86efac",
       short: "Spend in the custom Scute Shop on perks, flight & upgrades.",
-      perks: ["500 Scutes delivered instantly", "Redeemable in our custom Scute Shop", "Stackable with vote & crate Scutes"] },
-    { id: 502, category: 2, name: "1,200 Scutes", price: 9.99, color: "#2dd4bf",
-      short: "Includes +200 bonus Scutes for upgrades & crate keys.",
-      perks: ["1,200 Scutes (+20% bonus)", "Redeemable across all Scute Shop tiers", "Instant automatic delivery"] },
-    { id: 503, category: 2, name: "2,800 Scutes", price: 19.99, color: "#ffc857", popular: true,
+      perks: ["750 Scutes delivered instantly", "Redeemable in our custom Scute Shop", "Stackable with vote & crate Scutes"] },
+    { id: 502, category: 2, name: "1,800 Scutes", price: 9.99, color: "#2dd4bf",
+      short: "Great value pack for Scute Shop upgrades & perks.",
+      perks: ["1,800 Scutes delivered instantly", "Redeemable across all Scute Shop tiers", "Instant automatic delivery"] },
+    { id: 503, category: 2, name: "3,500 Scutes", price: 19.99, color: "#ffc857", popular: true,
       short: "Most popular Scute pack for major shop upgrades.",
-      perks: ["2,800 Scutes (+40% bonus)", "Great for claim blocks, flight time & spawners", "Instant automatic delivery"] },
-    { id: 504, category: 2, name: "6,000 Scutes", price: 39.99, color: "#fb7185", sale: 0.15,
-      short: "Massive Scute vault with 50% bonus value.",
-      perks: ["6,000 Scutes (+50% bonus)", "Maximum value per dollar", "Instant automatic delivery"] },
+      perks: ["3,500 Scutes delivered instantly", "Great for claim blocks, flight time & spawners", "Instant automatic delivery"] },
+    { id: 504, category: 2, name: "6,500 Scutes", price: 34.99, color: "#fb923c",
+      short: "Heavy Scute stash for serious builders & grinders.",
+      perks: ["6,500 Scutes delivered instantly", "Unlock high-tier Scute Shop items & boosters", "Instant automatic delivery"] },
+    { id: 505, category: 2, name: "10,000 Scutes", price: 49.99, color: "#fb7185",
+      short: "Maximum Scute vault with the best value per dollar.",
+      perks: ["10,000 Scutes delivered instantly", "Best value per dollar in the store", "Instant automatic delivery"] },
 
-    // ---------- Crate Keys (Vote, Seaweed & Sponge Crates) ----------
-    { id: 201, category: 3, name: "Vote Crate Key ×3", price: 2.99, color: "#7dd3fc",
-      short: "Iron Vote gear, Chicken Spawner, Villager Egg, Safari Net & Seaweed Crate chance.",
+    // ---------- Crate Keys ----------
+    { id: 201, category: 3, name: "Cosmetic Crate Key", price: 5.00, color: "#c084fc",
+      short: "Unlock exclusive wings, hats, chat tags, player glows, heads & reskins.",
       perks: [
-        "3× Vote Crate Keys at /warp crates",
-        "Iron Vote Armor (Prot I, Unb I) & Tools (Sharp I / Eff I)",
-        "Chicken Spawner, Villager Spawn Egg, Ender Chest & Safari Net",
-        "5m Flight Time, 100–200 Claim Blocks, $1k–$5k Satchels, 25 Scutes & Seaweed Crate"
+        "1× Cosmetic Crate Key at /warp crates",
+        "Chance for Wings, Hats, Chat Tags & Player Glows",
+        "Includes Custom Heads & Item Reskins"
       ] },
-    { id: 202, category: 3, name: "Seaweed Crate Key ×3", price: 6.99, color: "#2dd4bf", popular: true,
-      short: "Diamond Seaweed gear, Sheep Spawner, Seaweed Tag & Sponge Crate Key chance.",
+    { id: 202, category: 3, name: "Seaweed Crate Key", price: 7.00, color: "#2dd4bf", popular: true,
+      short: "Diamond Seaweed gear, Sheep Spawner, Seaweed Tag & Sponge Key chance.",
       perks: [
-        "3× Seaweed Crate Keys at /warp crates",
+        "1× Seaweed Crate Key at /warp crates",
         "Diamond Seaweed Armor (Prot II, Unb II) & Tools (Sharp III / Eff III Fort I)",
         "Seaweed Tag, Sheep Spawner, 3× Safari Nets & 32 Diamonds",
         "10–25m Flight Time, 500–1k Claim Blocks, $10k–$25k Satchels, 75–125 Scutes & Sponge Key"
       ] },
-    { id: 203, category: 3, name: "Sponge Crate Key ×3", price: 12.99, color: "#fbbf24",
+    { id: 203, category: 3, name: "Sponge Crate Key", price: 9.00, color: "#fbbf24",
       short: "Max Netherite Sponge gear (Prot IV / Mending), Blaze & Piglin Spawners & big Scutes.",
       perks: [
-        "3× Sponge Crate Keys at /warp crates",
+        "1× Sponge Crate Key at /warp crates",
         "Netherite Sponge Armor (Prot IV, Unb III, Mending, FF IV, Resp III)",
         "Netherite Sponge Tools (Sharp V Fire II, Eff V Fort III & Silk Touch)",
         "Sponge Tag, Blaze & Piglin Spawners, 30–45m Flight, 1.5k–2.5k Claims, $50k–$75k Satchels & 100–150 Scutes"
+      ] },
+    { id: 204, category: 3, name: "Limited Edition Crate Key", price: 15.00, color: "#fb7185",
+      short: "Seasonal limited-time crate with exclusive rare collectibles & top-tier rewards.",
+      perks: [
+        "1× Limited Edition Crate Key at /warp crates",
+        "Seasonal exclusive gear, collectibles & cosmetics",
+        "High-tier Scute drops, Spawners & rare tags",
+        "Available only during the current season"
       ] },
 
     // ---------- Cosmetics ----------
@@ -103,25 +111,14 @@ window.TC_DEMO_DATA = {
       perks: ["Player glow outline colors", "Custom /nick formatting", "Toggle anytime"] },
     { id: 304, category: 4, name: "Decorative Heads Pack", price: 3.49, color: "#a78bfa",
       short: "Access decorative heads for your base and chest shops.",
-      perks: ["Access to /heads decorative catalog", "Great for builds, towns & shops"] },
-
-    // ---------- Bundles ----------
-    { id: 401, category: 5, name: "Reef Starter Bundle", price: 19.99, color: "#5eead4", value: 26.97,
-      short: "Squid rank + 500 Scutes + 3× Seaweed Crate Keys.",
-      perks: ["Squid Rank (Lifetime)", "500 Scutes", "3× Seaweed Crate Keys"] },
-    { id: 402, category: 5, name: "Deep Sea Bundle", price: 44.99, color: "#38bdf8", value: 59.96, popular: true,
-      short: "Dolphin rank + 1,200 Scutes + 3× Seaweed & 3× Sponge Keys.",
-      perks: ["Dolphin Rank (Lifetime)", "1,200 Scutes", "3× Seaweed Crate Keys + 3× Sponge Crate Keys"] },
-    { id: 403, category: 5, name: "Ultimate Turtle Bundle", price: 99.99, color: "#4ade80", value: 125.95,
-      short: "Turtle Master (Infinite Fly) + 2,800 Scutes + 3× Sponge Keys + Wings.",
-      perks: ["Turtle Master Rank (INFINITE Fly Time)", "2,800 Scutes", "3× Sponge Crate Keys + Wings & Reskins Pack"] }
+      perks: ["Access to /heads decorative catalog", "Great for builds, towns & shops"] }
   ],
   recent: [
     { user: "ShellShocked", item: "Turtle Master", ago: "4m" },
-    { user: "KelpQueen", item: "Sponge Key ×3", ago: "18m" },
+    { user: "KelpQueen", item: "Limited Edition Key", ago: "18m" },
     { user: "Turtlenator", item: "Dolphin Rank", ago: "41m" },
-    { user: "SandyToes", item: "Seaweed Key ×3", ago: "1h" },
-    { user: "CoralCraft", item: "2,800 Scutes", ago: "2h" }
+    { user: "SandyToes", item: "Sponge Crate Key", ago: "1h" },
+    { user: "CoralCraft", item: "3,500 Scutes", ago: "2h" }
   ],
   topCustomer: { user: "KelpQueen", label: "Top supporter this month" }
 };
