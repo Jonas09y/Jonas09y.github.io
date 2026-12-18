@@ -6,7 +6,7 @@
    ========================================================== */
 window.TC_CONFIG = Object.freeze({
   serverName: "Turtle Club MC",
-  serverIp: "play.turtleclubmc.net",
+  serverIp: "play.turtleclubmc.com",
   bedrockPort: 19132,
   version: "Java & Bedrock 1.21+",
   discordUrl: "https://discord.gg/GKmPrWDnz2",
