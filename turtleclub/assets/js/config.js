@@ -27,8 +27,8 @@ window.TC_CONFIG = Object.freeze({
     mode: "live",
     publicToken: "15jy1-7cd8f91f423648722f822507930b2b2cb91e000a",
     apiBase: "https://headless.tebex.io/api",
-    completeUrl: "https://jonasbuilds.me/turtleclub/store.html?status=complete",
-    cancelUrl: "https://jonasbuilds.me/turtleclub/store.html?status=cancel"
+    completeUrl: "https://turtleclubmc.com/store.html?status=complete",
+    cancelUrl: "https://turtleclubmc.com/store.html?status=cancel"
   },
 
   // Live player counter (public status API, no keys).
