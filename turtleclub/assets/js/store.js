@@ -45,7 +45,7 @@
   const $ = s => document.querySelector(s);
 
   function avatarUrl(username) {
-    const clean = String(username || "").replace(/^\*/, "").trim();
+    const clean = String(username || "").replace(/^\./, "").trim();
     if (!/^[a-zA-Z0-9_]{3,16}$/.test(clean)) return FALLBACK_HEAD;
     return `https://mc-heads.net/avatar/${encodeURIComponent(clean)}/64`;
   }
@@ -381,7 +381,7 @@
     const err = $("#mcUserErr");
     setPlatform(state.platform || "java", false);
     if (input) {
-      input.value = state.username || (state.platform === "bedrock" ? "*" : "");
+      input.value = state.username || (state.platform === "bedrock" ? "." : "");
       input.setAttribute("aria-invalid", "false");
     }
     if (err) err.textContent = "";
@@ -399,9 +399,9 @@
     if (adjustInput && input) {
       let v = input.value.trim();
       if (state.platform === "bedrock") {
-        if (!v.startsWith("*")) input.value = "*" + v.replace(/^\*/, "");
+        if (!v.startsWith(".")) input.value = "." + v.replace(/^\./, "");
       } else {
-        input.value = v.replace(/^\*/, "");
+        input.value = v.replace(/^\./, "");
       }
       updateHeadPreview();
     }
@@ -414,7 +414,7 @@
     const txt = $("#headPreviewTxt");
     if (!input || !box) return;
     const val = input.value.trim();
-    const clean = val.replace(/^\*/, "");
+    const clean = val.replace(/^\./, "");
     if (/^[a-zA-Z0-9_]{3,16}$/.test(clean)) {
       box.hidden = false;
       img.src = avatarUrl(clean);
@@ -429,8 +429,8 @@
     const v = raw.trim();
     if (!v) return "Please enter your in-game Minecraft username.";
     if (platform === "bedrock") {
-      if (!/^\*[a-zA-Z0-9_ ]{3,16}$/.test(v)) {
-        return "Bedrock usernames start with * followed by 3–16 letters, numbers, or spaces.";
+      if (!/^\.[a-zA-Z0-9_ ]{3,16}$/.test(v)) {
+        return "Bedrock usernames start with . followed by 3–16 letters, numbers, or spaces.";
       }
     } else {
       if (!/^[a-zA-Z0-9_]{3,16}$/.test(v)) {
