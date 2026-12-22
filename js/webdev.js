@@ -658,19 +658,7 @@ if (matchMedia("(pointer: fine)").matches) {
     if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
   });
 
-  // 2. Hero visual subtle 3D parallax on mouse move
-  const heroVis = $(".hero-visual");
-  if (heroVis) {
-    heroVis.addEventListener("mousemove", e => {
-      const r = heroVis.getBoundingClientRect();
-      const dx = (e.clientX - r.left) / r.width - 0.5;
-      const dy = (e.clientY - r.top) / r.height - 0.5;
-      heroVis.style.transform = `rotateY(${(dx * 8).toFixed(2)}deg) rotateX(${(-dy * 6).toFixed(2)}deg)`;
-    });
-    heroVis.addEventListener("mouseleave", () => { heroVis.style.transform = ""; });
-  }
-
-  // 3. Magnetic pull on primary CTA buttons
+  // 2. Magnetic pull on primary CTA buttons
   $$(".btn-gold, .btn-live").forEach(btn => {
     btn.classList.add("magnetic");
     btn.addEventListener("mousemove", e => {
@@ -818,3 +806,153 @@ if (stageVp && stageItems.length) {
     if (e.key === "ArrowRight") { goStage(stageIdx + 1); startStageAuto(); }
   });
 }
+
+// ===== SOLSTICE RING — GSAP 8-Panel 3D Hero Carousel =====
+(function initSolsticeRing() {
+  const ring = $("#solsticeRing");
+  if (!ring || typeof gsap === "undefined") return;
+  const panels = $$(".sr-panel", ring);
+  if (panels.length !== 8) return;
+
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const state = { s: 0, zf: 0 };
+  let targetS = 0;
+  let W = ring.clientWidth || 560;
+  let H = ring.clientHeight || 480;
+  let U = Math.min(W, 1.35 * H);
+
+  function renderRing() {
+    const { s, zf } = state;
+    const hBase = Math.max(0.46 * U, 0.48 * H);
+    const wBase = 0.36 * U;
+    for (let i = 0; i < 8; i++) {
+      const a = ((i - s) * 2 * Math.PI) / 8;
+      const n = Math.cos(a);
+      const sinA = Math.sin(a);
+      const f = i === 3 ? zf : 0;
+      const w = wBase + (W - wBase) * f;
+      const h = hBase + (H - hBase) * f;
+      const tx = 0.49 * U * sinA;
+      const ty = 0.072 * U * (n - 1) * (1 - f);
+      const tz = 0.49 * U * (n - 1);
+      const ry = 0.86 * sinA;
+      const op = Math.min(1, Math.max(0, (n + 0.1) * 3));
+      const br = 0.52 + 0.48 * Math.max(0, n);
+      const el = panels[i];
+      el.style.width = w.toFixed(2) + "px";
+      el.style.height = h.toFixed(2) + "px";
+      el.style.marginLeft = (-w / 2).toFixed(2) + "px";
+      el.style.marginTop = (-h / 2).toFixed(2) + "px";
+      el.style.transform = `perspective(${(1.17 * U).toFixed(1)}px) translate3d(${tx.toFixed(2)}px, ${ty.toFixed(2)}px, ${tz.toFixed(2)}px) rotateY(${ry.toFixed(4)}rad)`;
+      el.style.zIndex = String(Math.round(1000 + 900 * n));
+      el.style.opacity = op.toFixed(3);
+      el.style.filter = `brightness(${br.toFixed(3)})`;
+      el.style.borderRadius = (12 * (1 - f)).toFixed(1) + "px";
+    }
+  }
+
+  function updateSize() {
+    W = ring.clientWidth || 560;
+    H = ring.clientHeight || 480;
+    U = Math.min(W, 1.35 * H);
+    renderRing();
+  }
+
+  // 12s looping take with power3.inOut on every tween
+  const tl = gsap.timeline({ repeat: -1, paused: reduced, onUpdate: renderRing });
+  tl.to(state, { s: 3, duration: 3.6, ease: "power3.inOut" }, 0)
+    .to(state, { zf: 1, duration: 1.05, ease: "power3.inOut" }, 3.9)
+    .to(state, { zf: 0, duration: 1.05, ease: "power3.inOut" }, 5.7)
+    .to(state, { s: 8, duration: 5.0, ease: "power3.inOut" }, 7.0);
+
+  let manualTween = null;
+  function pauseAuto() {
+    if (!tl.paused()) tl.pause();
+  }
+  function goToTarget(delta) {
+    pauseAuto();
+    targetS = (manualTween ? targetS : state.s) + delta;
+    if (reduced) {
+      state.s = targetS;
+      state.zf = 0;
+      renderRing();
+      return;
+    }
+    if (manualTween) manualTween.kill();
+    manualTween = gsap.to(state, {
+      s: targetS,
+      zf: 0,
+      duration: 0.32,
+      ease: "power3.inOut",
+      onUpdate: renderRing,
+      onComplete: () => { manualTween = null; }
+    });
+  }
+
+  // Pointer drag manipulation
+  let dragging = false, lastX = 0, lastY = 0;
+  const onPointerDown = e => {
+    dragging = true;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    targetS = state.s;
+    ring.classList.add("dragging");
+    ring.setPointerCapture?.(e.pointerId);
+    pauseAuto();
+  };
+  const onPointerMove = e => {
+    if (!dragging) return;
+    const dx = e.clientX - lastX;
+    const dy = e.clientY - lastY;
+    lastX = e.clientX;
+    lastY = e.clientY;
+    goToTarget((dy - dx) / 370);
+  };
+  const onPointerUp = () => {
+    if (!dragging) return;
+    dragging = false;
+    ring.classList.remove("dragging");
+  };
+
+  // Wheel manipulation (scoped only when focused inside ring so page scroll stays normal)
+  const onWheel = e => {
+    if (document.activeElement !== ring) return;
+    e.preventDefault();
+    goToTarget(e.deltaY / 370);
+  };
+
+  // Keyboard controls scoped to focused ring
+  const onKeyDown = e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); goToTarget(1); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); goToTarget(-1); }
+    else if (e.key === " " || e.key === "Enter") {
+      e.preventDefault();
+      if (tl.paused()) {
+        if (manualTween) { manualTween.kill(); manualTween = null; }
+        state.s = ((state.s % 8) + 8) % 8;
+        tl.play();
+      } else {
+        tl.pause();
+      }
+    }
+  };
+
+  ring.addEventListener("pointerdown", onPointerDown);
+  ring.addEventListener("pointermove", onPointerMove);
+  ring.addEventListener("pointerup", onPointerUp);
+  ring.addEventListener("pointercancel", onPointerUp);
+  ring.addEventListener("wheel", onWheel, { passive: false });
+  ring.addEventListener("keydown", onKeyDown);
+
+  const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(updateSize) : null;
+  ro?.observe(ring);
+  addEventListener("resize", updateSize);
+  updateSize();
+
+  window.addEventListener("pagehide", () => {
+    tl.kill();
+    manualTween?.kill();
+    ro?.disconnect();
+    removeEventListener("resize", updateSize);
+  });
+})();

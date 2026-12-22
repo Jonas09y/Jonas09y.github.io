@@ -1040,3 +1040,50 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   .stage3d-viewport { height: 240px; }
   .stage-card { width: 92%; }
 }
+
+/* ==========================================================
+   SOLSTICE RING — GSAP 8-Panel 3D Carousel (Hero Visual)
+   ========================================================== */
+.solstice-ring {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 480px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 70%, #333532, #111210 74%);
+  box-shadow: 0 36px 90px -26px rgba(20, 18, 16, .42);
+  border: 1px solid rgba(201, 169, 110, .22);
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+.solstice-ring.dragging { cursor: grabbing; }
+.solstice-ring:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.sr-panel {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform-origin: center center;
+  border-radius: 12px;
+  overflow: hidden;
+  will-change: transform, width, height, opacity, filter;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
+  background: #161412;
+}
+.sr-panel img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  pointer-events: none;
+}
+@media (max-width: 960px) {
+  .hero-visual { height: 420px; }
+  .solstice-ring { min-height: 420px; }
+}
+@media (max-width: 560px) {
+  .hero-visual { height: 340px; }
+  .solstice-ring { min-height: 340px; border-radius: 20px; }
+}
