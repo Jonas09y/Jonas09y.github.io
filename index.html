@@ -18,17 +18,18 @@
   <meta name="twitter:title" content="Jonas Builds — Custom Web Design &amp; Web Systems">
   <meta name="twitter:description" content="Professional websites, interactive demos, and custom web systems designed to grow your business.">
   <meta name="twitter:image" content="https://jonasbuilds.me/assets/web/og-preview.jpg">
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%232a2520'/><text x='50' y='66' font-family='Georgia' font-size='46' text-anchor='middle' fill='%23c9a96e'>JB</text></svg>">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23161412'/><text x='46' y='68' font-family='Georgia,serif' font-size='48' text-anchor='middle' fill='%23f5efe6'>JB</text><circle cx='80' cy='66' r='5' fill='%23c9a96e'/></svg>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/webdev.css?v=20261203_1">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/webdev.css?v=20261222_1">
 </head>
 <body>
 
-  <!-- ============ NAV ============ -->
+  <!-- ============ NAV (Floating Glass Pill) ============ -->
   <nav class="nav" id="nav">
     <div class="wrap nav-inner">
-      <a href="index.html" class="brand">Jonas<span>Builds</span></a>
+      <a href="index.html" class="brand"><span class="brand-mark">JB<i>.</i></span><span class="brand-name">JonasBuilds</span></a>
       <div class="nav-links" id="navLinks">
         <a href="#work" data-i18n="navWork">Proyectos</a>
         <a href="#services" data-i18n="navServices">Servicios</a>
@@ -38,7 +39,7 @@
       </div>
       <div class="nav-right">
         <div class="lang"><button data-lang="es">ES</button><button data-lang="en">EN</button></div>
-        <a href="#contact" class="btn btn-dark btn-sm" data-i18n="navCta">Solicitar cotización</a>
+        <a href="#contact" class="btn btn-gold btn-sm" data-i18n="navCta">Solicitar cotización</a>
         <button class="burger" id="burger" aria-label="Menu"><span></span><span></span></button>
       </div>
     </div>
@@ -68,30 +69,50 @@
       </div>
 
       <div class="hero-visual reveal">
-        <div class="mock mock-back">
-          <div class="mock-bar"><i></i><i></i><i></i><span>Vibella Aesthetics · MedSpa</span></div>
+        <a href="https://vibellaaesthetics.com/" target="_blank" rel="noopener" class="mock mock-back" aria-label="Vibella Aesthetics Live">
+          <div class="mock-bar"><i></i><i></i><i></i><span data-i18n="heroMockVibella">vibellaaesthetics.com · En vivo</span></div>
           <img src="assets/web/vibella.webp" alt="Vibella Aesthetics MedSpa">
-        </div>
-        <div class="mock mock-front">
+        </a>
+        <a href="https://montanasantaemilia.com/" target="_blank" rel="noopener" class="mock mock-front" aria-label="Montaña Santa Emilia Live">
           <div class="mock-bar"><i></i><i></i><i></i><span data-i18n="heroMockLive">montanasantaemilia.com · En vivo</span></div>
           <img src="assets/web/santa-emilia.webp" alt="Montaña Santa Emilia">
-        </div>
+        </a>
         <div class="phone">
           <img src="assets/web/snaplist.webp" alt="SnapList app">
         </div>
-        <div class="float-badge fb1">⚡ <span data-i18n="fb1">Carga rápida</span></div>
-        <div class="float-badge fb2">📱 <span data-i18n="fb2">100% responsive</span></div>
+        <div class="float-badge fb1"><span class="badge-dot"></span> <span data-i18n="fb1">Carga &lt; 1s</span></div>
+        <div class="float-badge fb2"><span class="badge-dot gold"></span> <span data-i18n="fb2">100% a medida</span></div>
       </div>
     </div>
   </header>
 
-  <!-- ============ TECH MARQUEE ============ -->
-  <div class="marquee" aria-hidden="true">
-    <div class="marquee-track">
-      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Vite</span><span>Firebase</span><span>Node.js</span><span>Express</span><span>PWA</span><span>Chart.js</span><span>Gemini AI</span><span>Local SEO</span>
-      <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span><span>Vite</span><span>Firebase</span><span>Node.js</span><span>Express</span><span>PWA</span><span>Chart.js</span><span>Gemini AI</span><span>Local SEO</span>
+  <!-- ============ ARCHITECTURAL PROOF STRIP (Replaces Marquee) ============ -->
+  <section class="proof-strip" aria-label="Key advantages">
+    <div class="wrap">
+      <div class="proof-grid">
+        <div class="proof-item reveal">
+          <span class="proof-idx">01</span>
+          <strong data-i18n="pr1t">Sitios reales en producción</strong>
+          <p data-i18n="pr1d">vibellaaesthetics.com y montanasantaemilia.com publicados y activos.</p>
+        </div>
+        <div class="proof-item reveal">
+          <span class="proof-idx">02</span>
+          <strong data-i18n="pr2t">$0/mes en constructores</strong>
+          <p data-i18n="pr2d">Hosting rápido en Cloudflare sin pagar Wix, Squarespace ni MySite.</p>
+        </div>
+        <div class="proof-item reveal">
+          <span class="proof-idx">03</span>
+          <strong data-i18n="pr3t">Código limpio (&lt; 1s)</strong>
+          <p data-i18n="pr3d">Desarrollado desde cero, sin plantillas pesadas ni plugins lentos.</p>
+        </div>
+        <div class="proof-item reveal">
+          <span class="proof-idx">04</span>
+          <strong data-i18n="pr4t">Bilingüe EN / ES</strong>
+          <p data-i18n="pr4d">Optimizado para negocios en EE. UU., España y Latinoamérica.</p>
+        </div>
+      </div>
     </div>
-  </div>
+  </section>
 
   <!-- ============ FEATURED ============ -->
   <section class="section" id="work">
@@ -151,12 +172,12 @@
         <p data-i18n="svcDesc">Cada proyecto se diseña desde cero según tu marca, tu mercado y tus objetivos comerciales.</p>
       </div>
       <div class="svc-grid">
-        <div class="svc reveal"><div class="svc-ic">🚀</div><h4 data-i18n="s1t">Landing Pages</h4><p data-i18n="s1d">Página de aterrizaje enfocada en presentar tu servicio y convertir visitas en cotizaciones reales.</p></div>
-        <div class="svc reveal"><div class="svc-ic">🏡</div><h4 data-i18n="s6t">Servicios Locales & Home Services</h4><p data-i18n="s6d">Webs pensadas para landscaping, limpieza, remodelación y contratistas con solicitudes rápidas de cotización.</p></div>
-        <div class="svc reveal"><div class="svc-ic">🍽️</div><h4 data-i18n="s2t">Clínicas, Restaurantes & Turismo</h4><p data-i18n="s2d">Catálogo de servicios o menú digital, galería Antes/Después, mapa, horarios y reservas directas.</p></div>
-        <div class="svc reveal"><div class="svc-ic">📊</div><h4 data-i18n="s3t">Sistemas de Gestión & CRM</h4><p data-i18n="s3d">Paneles administrativos con control de clientes, citas, pagos, reportes PDF y gráficas en tiempo real.</p></div>
-        <div class="svc reveal"><div class="svc-ic">🛒</div><h4 data-i18n="s4t">Catálogos & Tiendas Online</h4><p data-i18n="s4d">Catálogos visuales de productos con carrito de compras y una experiencia móvil fluida.</p></div>
-        <div class="svc reveal"><div class="svc-ic">🎓</div><h4 data-i18n="s5t">Plataformas Educativas</h4><p data-i18n="s5d">Estructuras web con portales dedicados para alumnos, docentes y padres de familia.</p></div>
+        <div class="svc reveal"><div class="svc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"/></svg></div><h4 data-i18n="s1t">Landing Pages</h4><p data-i18n="s1d">Página de aterrizaje enfocada en presentar tu servicio y convertir visitas en cotizaciones reales.</p></div>
+        <div class="svc reveal"><div class="svc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><h4 data-i18n="s6t">Servicios Locales & Home Services</h4><p data-i18n="s6d">Webs pensadas para landscaping, limpieza, remodelación y contratistas con solicitudes rápidas de cotización.</p></div>
+        <div class="svc reveal"><div class="svc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z"/></svg></div><h4 data-i18n="s2t">Clínicas, Restaurantes & Turismo</h4><p data-i18n="s2d">Catálogo de servicios o menú digital, galería Antes/Después, mapa, horarios y reservas directas.</p></div>
+        <div class="svc reveal"><div class="svc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 9h18"/><path d="M9 21V9"/></svg></div><h4 data-i18n="s3t">Sistemas de Gestión & CRM</h4><p data-i18n="s3d">Paneles administrativos con control de clientes, citas, pagos, reportes PDF y gráficas en tiempo real.</p></div>
+        <div class="svc reveal"><div class="svc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"/><path d="M3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div><h4 data-i18n="s4t">Catálogos & Tiendas Online</h4><p data-i18n="s4d">Catálogos visuales de productos con carrito de compras y una experiencia móvil fluida.</p></div>
+        <div class="svc reveal"><div class="svc-ic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div><h4 data-i18n="s5t">Plataformas Educativas</h4><p data-i18n="s5d">Estructuras web con portales dedicados para alumnos, docentes y padres de familia.</p></div>
       </div>
     </div>
   </section>
@@ -255,7 +276,7 @@
         </div>
         <div class="tc-grid">
           <div class="tc-col">
-            <span class="tc-icon">🚀</span>
+            <span class="tc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></span>
             <div class="tc-info">
               <h5 data-i18n="tc1Title">Diseño & Desarrollo</h5>
               <div class="tc-price" data-i18n="tc1Price">Pago por proyecto <small data-i18n="tc1Type">Sin cargos sorpresa</small></div>
@@ -263,7 +284,7 @@
             </div>
           </div>
           <div class="tc-col">
-            <span class="tc-icon">🌐</span>
+            <span class="tc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></span>
             <div class="tc-info">
               <h5 data-i18n="tc2Title">Dominio & Hosting</h5>
               <div class="tc-price" data-i18n="tc2Price">100% a tu nombre <small data-i18n="tc2Type">Propiedad total</small></div>
@@ -271,7 +292,7 @@
             </div>
           </div>
           <div class="tc-col">
-            <span class="tc-icon">🛠️</span>
+            <span class="tc-icon"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
             <div class="tc-info">
               <h5 data-i18n="tc3Title">Mantenimiento & Soporte</h5>
               <div class="tc-price" data-i18n="tc3Price">Plan opcional <small data-i18n="tc3Type">Cuando lo necesites</small></div>
@@ -457,7 +478,7 @@
     <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <script src="js/webdev.js?v=20261203_3"></script>
+  <script src="js/webdev.js?v=20261222_1"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/analytics.js"></script>
 </body>
