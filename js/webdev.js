@@ -717,36 +717,56 @@ function layoutStage(dragPx = 0) {
   });
 }
 
-function renderStage3D() {
-  if (!stageTrack || !stageItems.length) return;
-  buildStageCards();
+let stageTextTimer = null;
+function updateStageCopy(animate = true) {
   const p = stageItems[stageIdx];
   const L = p[lang];
-  const badge = $("#stageBadge");
-  if (badge) {
-    badge.className = "pill" + (p.live ? " is-live" : "");
-    badge.innerHTML = (p.live ? '<i class="live-dot"></i>' : '') + esc(L.badge);
-  }
-  const idxEl = $("#stageIdx");
-  if (idxEl) idxEl.textContent = `${String(stageIdx + 1).padStart(2, "0")} / ${String(stageItems.length).padStart(2, "0")}`;
-  const titleEl = $("#stageTitle");
-  if (titleEl) titleEl.textContent = p.title;
-  const descEl = $("#stageDesc");
-  if (descEl) descEl.textContent = L.desc;
+  const meta = $(".stage3d-meta");
   const acts = $("#stageActions");
-  if (acts) {
-    const extBtn = p.url
-      ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="btn ${p.live ? "btn-live" : "btn-gold"}">${p.live ? t("visitLive") : t("openDemo")}</a>`
-      : "";
-    acts.innerHTML = `${extBtn}<button class="btn btn-ghost-light" data-open="${p.id}">${t("viewDesign")} ↗</button>`;
+  const apply = () => {
+    const badge = $("#stageBadge");
+    if (badge) {
+      badge.className = "pill" + (p.live ? " is-live" : "");
+      badge.innerHTML = (p.live ? '<i class="live-dot"></i>' : '') + esc(L.badge);
+    }
+    const idxEl = $("#stageIdx");
+    if (idxEl) idxEl.textContent = `${String(stageIdx + 1).padStart(2, "0")} / ${String(stageItems.length).padStart(2, "0")}`;
+    const titleEl = $("#stageTitle");
+    if (titleEl) titleEl.textContent = p.title;
+    const descEl = $("#stageDesc");
+    if (descEl) descEl.textContent = L.desc;
+    if (acts) {
+      const extBtn = p.url
+        ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="btn ${p.live ? "btn-live" : "btn-gold"}">${p.live ? t("visitLive") : t("openDemo")}</a>`
+        : "";
+      acts.innerHTML = `${extBtn}<button class="btn btn-ghost-light" data-open="${p.id}">${t("viewDesign")} ↗</button>`;
+    }
+    meta?.classList.remove("switching");
+    acts?.classList.remove("switching");
+  };
+  if (!animate || !meta) { apply(); return; }
+  clearTimeout(stageTextTimer);
+  meta.classList.add("switching");
+  acts?.classList.add("switching");
+  stageTextTimer = setTimeout(apply, 190);
+}
+
+function renderStage3D(animateText = false) {
+  if (!stageTrack || !stageItems.length) return;
+  if (!stageTrack.children.length) buildStageCards();
+  else {
+    $$(".stage-card .mock-bar span", stageTrack).forEach((sp, i) => {
+      if (stageItems[i]) sp.textContent = stageItems[i][lang].mock;
+    });
   }
+  updateStageCopy(animateText);
   layoutStage(0);
 }
 
 function goStage(next) {
   const n = stageItems.length;
   stageIdx = (next + n) % n;
-  renderStage3D();
+  renderStage3D(true);
 }
 
 function startStageAuto() {
@@ -823,8 +843,10 @@ if (stageVp && stageItems.length) {
 
   function renderRing() {
     const { s, zf } = state;
-    const hBase = Math.max(0.46 * U, 0.48 * H);
-    const wBase = 0.36 * U;
+    const isMob = W < 500;
+    const hBase = Math.max(isMob ? 0.56 * U : 0.46 * U, isMob ? 0.58 * H : 0.48 * H);
+    const wBase = (isMob ? 0.50 : 0.36) * U;
+    const spread = (isMob ? 0.54 : 0.49) * U;
     for (let i = 0; i < 8; i++) {
       const a = ((i - s) * 2 * Math.PI) / 8;
       const n = Math.cos(a);
@@ -832,7 +854,7 @@ if (stageVp && stageItems.length) {
       const f = i === 3 ? zf : 0;
       const w = wBase + (W - wBase) * f;
       const h = hBase + (H - hBase) * f;
-      const tx = 0.49 * U * sinA;
+      const tx = spread * sinA;
       const ty = 0.072 * U * (n - 1) * (1 - f);
       const tz = 0.49 * U * (n - 1);
       const ry = 0.86 * sinA;
@@ -858,16 +880,29 @@ if (stageVp && stageItems.length) {
     renderRing();
   }
 
-  // 12s looping take with power3.inOut on every tween
+  // Smooth continuous 14s looping rotation with gentle Vibella showcase expansion (no dead static pauses)
   const tl = gsap.timeline({ repeat: -1, paused: reduced, onUpdate: renderRing });
-  tl.to(state, { s: 3, duration: 3.6, ease: "power3.inOut" }, 0)
-    .to(state, { zf: 1, duration: 1.05, ease: "power3.inOut" }, 3.9)
-    .to(state, { zf: 0, duration: 1.05, ease: "power3.inOut" }, 5.7)
-    .to(state, { s: 8, duration: 5.0, ease: "power3.inOut" }, 7.0);
+  tl.to(state, { s: 3, duration: 4.2, ease: "sine.inOut" }, 0)
+    .to(state, { zf: 1, duration: 1.0, ease: "power3.inOut" }, 4.25)
+    .to(state, { zf: 0, duration: 1.0, ease: "power3.inOut" }, 5.65)
+    .to(state, { s: 8, duration: 7.2, ease: "none" }, 6.7);
 
   let manualTween = null;
+  let resumeTimer = null;
   function pauseAuto() {
     if (!tl.paused()) tl.pause();
+    clearTimeout(resumeTimer);
+  }
+  function scheduleResume() {
+    if (reduced) return;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      if (manualTween) { manualTween.kill(); manualTween = null; }
+      state.s = ((state.s % 8) + 8) % 8;
+      state.zf = 0;
+      const prog = state.s / 8;
+      tl.progress(prog).play();
+    }, 3200);
   }
   function goToTarget(delta) {
     pauseAuto();
@@ -887,31 +922,38 @@ if (stageVp && stageItems.length) {
       onUpdate: renderRing,
       onComplete: () => { manualTween = null; }
     });
+    scheduleResume();
   }
 
-  // Pointer drag manipulation
-  let dragging = false, lastX = 0, lastY = 0;
+  // Pointer drag manipulation + tap/click to open full project preview
+  let dragging = false, moved = false, startX = 0, startY = 0, lastX = 0, lastY = 0;
   const onPointerDown = e => {
     dragging = true;
-    lastX = e.clientX;
-    lastY = e.clientY;
+    moved = false;
+    startX = lastX = e.clientX;
+    startY = lastY = e.clientY;
     targetS = state.s;
     ring.classList.add("dragging");
-    ring.setPointerCapture?.(e.pointerId);
     pauseAuto();
   };
   const onPointerMove = e => {
     if (!dragging) return;
+    if (Math.abs(e.clientX - startX) > 6 || Math.abs(e.clientY - startY) > 6) moved = true;
     const dx = e.clientX - lastX;
     const dy = e.clientY - lastY;
     lastX = e.clientX;
     lastY = e.clientY;
-    goToTarget((dy - dx) / 370);
+    if (moved) goToTarget((dy - dx) / 300);
   };
-  const onPointerUp = () => {
+  const onPointerUp = e => {
     if (!dragging) return;
     dragging = false;
     ring.classList.remove("dragging");
+    if (!moved) {
+      const panel = e.target.closest(".sr-panel");
+      if (panel?.dataset.pid) openModal(panel.dataset.pid);
+    }
+    scheduleResume();
   };
 
   // Wheel manipulation (scoped only when focused inside ring so page scroll stays normal)

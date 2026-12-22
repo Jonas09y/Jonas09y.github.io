@@ -958,7 +958,9 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   margin-top: 12px;
   border-top: 1px solid rgba(255, 255, 255, .10);
 }
-.stage3d-meta { max-width: 600px; }
+.stage3d-meta { max-width: 600px; transition: opacity .28s var(--ease), transform .32s var(--ease); }
+.stage3d-meta.switching, .stage3d-actions.switching { opacity: 0; transform: translateY(10px); }
+.stage3d-actions { display: flex; gap: 10px; flex-wrap: wrap; transition: opacity .28s var(--ease), transform .32s var(--ease); }
 .stage3d-top { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .stage3d-top .pill {
   background: rgba(201, 169, 110, .18);
@@ -998,7 +1000,6 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   gap: 14px;
   flex-shrink: 0;
 }
-.stage3d-actions { display: flex; gap: 10px; flex-wrap: wrap; }
 .stage3d-actions .btn { padding: 11px 20px; font-size: .84rem; }
 .stage3d-actions .btn-ghost-light {
   border: 1px solid rgba(255, 255, 255, .22);
@@ -1030,15 +1031,17 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 }
 
 @media (max-width: 900px) {
-  .stage3d { padding: 24px 18px 20px; border-radius: 22px; }
-  .stage3d-viewport { height: 300px; }
-  .stage-card { width: 86%; }
-  .stage3d-bar { flex-direction: column; align-items: flex-start; gap: 20px; }
-  .stage3d-controls { width: 100%; align-items: flex-start; flex-direction: row; justify-content: space-between; flex-wrap: wrap; }
+  .stage3d { padding: 22px 16px 20px; border-radius: 22px; }
+  .stage3d-viewport { height: 310px; }
+  .stage-card { width: 88%; }
+  .stage3d-bar { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .stage3d-controls { width: 100%; align-items: center; flex-direction: row; justify-content: space-between; flex-wrap: wrap; }
 }
 @media (max-width: 560px) {
-  .stage3d-viewport { height: 240px; }
+  .stage3d { padding: 18px 14px 18px; }
+  .stage3d-viewport { height: 270px; }
   .stage-card { width: 92%; }
+  .stage3d-actions .btn { padding: 10px 15px; font-size: .8rem; }
 }
 
 /* ==========================================================
@@ -1070,6 +1073,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   will-change: transform, width, height, opacity, filter;
   box-shadow: 0 24px 60px rgba(0, 0, 0, .55);
   background: #161412;
+  cursor: pointer;
 }
 .sr-panel img {
   width: 100%;
@@ -1080,10 +1084,10 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   pointer-events: none;
 }
 @media (max-width: 960px) {
-  .hero-visual { height: 420px; }
-  .solstice-ring { min-height: 420px; }
+  .hero-visual { height: 430px; margin-top: 12px; }
+  .solstice-ring { min-height: 430px; }
 }
 @media (max-width: 560px) {
-  .hero-visual { height: 340px; }
-  .solstice-ring { min-height: 340px; border-radius: 20px; }
+  .hero-visual { height: 390px; }
+  .solstice-ring { min-height: 390px; border-radius: 22px; }
 }
