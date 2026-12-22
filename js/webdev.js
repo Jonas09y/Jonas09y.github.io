@@ -252,7 +252,8 @@ const T = {
     pr3t: "Código limpio (< 1s)", pr3d: "Desarrollado desde cero, sin plantillas pesadas ni plugins lentos.",
     pr4t: "Bilingüe EN / ES", pr4d: "Optimizado para negocios en EE. UU., España y Latinoamérica.",
     workLabel: "Portafolio", workTitle: "Proyectos & Diseños Seleccionados",
-    workDesc: "Sitios web publicados en vivo y demos interactivos. Pasa el cursor sobre cada pantalla para recorrer la página completa o haz clic para verla en detalle.",
+    workDesc: "Sitios web publicados en vivo y demos interactivos. Arrastra el carrusel 3D o haz clic en cualquier proyecto para verlo en detalle.",
+    stageHint: "Arrastra las tarjetas, haz clic en los lados o usa las flechas ‹ › para explorar",
     featTag: "Sitio en Vivo · Ecoturismo & Reserva Natural",
     featDesc: "Sitio web oficial publicado en montanasantaemilia.com para un destino ecoturístico de más de 200 hectáreas en Danlí, Honduras. Diseñado para mostrar su piscina de montaña, laguna con botes, Cascada Contemplación, ruta interactiva y reservas por WhatsApp.",
     featL1: "Publicado y activo en montanasantaemilia.com", featL2: "SEO local con datos estructurados para Google", featL3: "Galería real, videos y guía interactiva de visita", featL4: "Horario en vivo y contacto directo por WhatsApp",
@@ -327,7 +328,8 @@ const T = {
     pr3t: "Clean code (< 1s)", pr3d: "Hand-coded from scratch with zero bloated templates or slow plugins.",
     pr4t: "Bilingual EN / ES", pr4d: "Built for businesses across the US, Spain, and Latin America.",
     workLabel: "Portfolio", workTitle: "Selected Projects & Designs",
-    workDesc: "Live production websites and interactive demos. Hover over any screen to scroll through the full page, or click to view details.",
+    workDesc: "Live production websites and interactive demos. Drag the 3D showcase or click any project to inspect it in full detail.",
+    stageHint: "Drag cards, click side previews, or use ‹ › arrows to browse",
     featTag: "Live Website · Eco-Tourism & Nature Reserve",
     featDesc: "Official production website live at montanasantaemilia.com for a 200+ hectare eco-tourism reserve in Danlí, Honduras. Built to showcase its mountain pool, boat lagoon, waterfall, route guide, and direct WhatsApp inquiries.",
     featL1: "Live in production at montanasantaemilia.com", featL2: "Local SEO with Google structured data", featL3: "Real photo gallery, video & visitor guide", featL4: "Live hours badge & one-tap WhatsApp contact",
@@ -397,7 +399,7 @@ const t = k => T[lang][k] || k;
 function renderGrid() {
   const grid = $("#grid");
   const active = $("#filters .active")?.dataset.filter || "all";
-  grid.innerHTML = PROJECTS.filter(p => p.id !== "santa-emilia").map(p => {
+  grid.innerHTML = PROJECTS.map(p => {
     const L = p[lang];
     const src = p.customImg || (p.phone ? `assets/web/${p.img}.webp` : `assets/web/${p.img}-full.webp`);
     const statusCls = p.live ? "live" : p.demo ? "demo" : "";
@@ -554,6 +556,7 @@ function setLang(l) {
   });
   updateContactLinks(l);
   renderGrid();
+  if (typeof renderStage3D === "function" && window.__stageReady) renderStage3D();
 }
 $$(".lang button").forEach(b => b.addEventListener("click", () => setLang(b.dataset.lang)));
 
@@ -677,5 +680,141 @@ if (matchMedia("(pointer: fine)").matches) {
       btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
     });
     btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+  });
+}
+
+// ===== Interactive 3D Draggable Showcase Carousel (Tidal / Collect style) =====
+const STAGE_IDS = ["vibella", "santa-emilia", "pulsebook", "greenline", "kota", "carwash"];
+const stageItems = STAGE_IDS.map(id => PROJECTS.find(p => p.id === id)).filter(Boolean);
+const stageTrack = $("#stageTrack");
+const stageVp = $("#stageViewport");
+let stageIdx = 0;
+let stageDragX = 0;
+let stageAuto = true;
+let stageTimer = null;
+
+function buildStageCards() {
+  if (!stageTrack || !stageItems.length) return;
+  stageTrack.innerHTML = stageItems.map((p, i) => {
+    const L = p[lang];
+    const src = p.customImg || `assets/web/${p.img}.webp`;
+    return `
+    <div class="stage-card" data-sidx="${i}">
+      <div class="mock-bar"><i></i><i></i><i></i><span>${esc(L.mock)}</span></div>
+      <img class="stage-card-img" src="${src}" alt="${esc(p.title)}" draggable="false">
+    </div>`;
+  }).join("");
+}
+
+function layoutStage(dragPx = 0) {
+  if (!stageTrack) return;
+  const n = stageItems.length;
+  const shift = dragPx / 280;
+  $$(".stage-card", stageTrack).forEach((card, i) => {
+    let off = i - stageIdx;
+    if (off > n / 2) off -= n;
+    if (off < -n / 2) off += n;
+    const d = off + shift;
+    const abs = Math.abs(d);
+    const tx = d * 56;
+    const tz = -abs * 185;
+    const ry = Math.max(-34, Math.min(34, -d * 24));
+    const sc = Math.max(0.68, 1 - abs * 0.16);
+    const op = abs > 2.3 ? 0 : Math.max(0.22, 1 - abs * 0.36);
+    card.style.transform = `translate(-50%, -50%) translateX(${tx}%) translateZ(${tz}px) rotateY(${ry}deg) scale(${sc})`;
+    card.style.opacity = op;
+    card.style.zIndex = String(20 - Math.round(abs * 4));
+    card.style.filter = abs < 0.35 ? "none" : `brightness(${Math.max(0.45, 1 - abs * 0.25)})`;
+    card.classList.toggle("is-active", i === stageIdx);
+  });
+}
+
+function renderStage3D() {
+  if (!stageTrack || !stageItems.length) return;
+  buildStageCards();
+  const p = stageItems[stageIdx];
+  const L = p[lang];
+  const badge = $("#stageBadge");
+  if (badge) {
+    badge.className = "pill" + (p.live ? " is-live" : "");
+    badge.innerHTML = (p.live ? '<i class="live-dot"></i>' : '') + esc(L.badge);
+  }
+  const idxEl = $("#stageIdx");
+  if (idxEl) idxEl.textContent = `${String(stageIdx + 1).padStart(2, "0")} / ${String(stageItems.length).padStart(2, "0")}`;
+  const titleEl = $("#stageTitle");
+  if (titleEl) titleEl.textContent = p.title;
+  const descEl = $("#stageDesc");
+  if (descEl) descEl.textContent = L.desc;
+  const acts = $("#stageActions");
+  if (acts) {
+    const extBtn = p.url
+      ? `<a href="${esc(p.url)}" target="_blank" rel="noopener" class="btn ${p.live ? "btn-live" : "btn-gold"}">${p.live ? t("visitLive") : t("openDemo")}</a>`
+      : "";
+    acts.innerHTML = `${extBtn}<button class="btn btn-ghost-light" data-open="${p.id}">${t("viewDesign")} ↗</button>`;
+  }
+  layoutStage(0);
+}
+
+function goStage(next) {
+  const n = stageItems.length;
+  stageIdx = (next + n) % n;
+  renderStage3D();
+}
+
+function startStageAuto() {
+  clearInterval(stageTimer);
+  if (stageAuto) stageTimer = setInterval(() => goStage(stageIdx + 1), 4800);
+}
+
+if (stageVp && stageItems.length) {
+  window.__stageReady = true;
+  renderStage3D();
+  startStageAuto();
+
+  $("#stagePrev")?.addEventListener("click", () => { goStage(stageIdx - 1); startStageAuto(); });
+  $("#stageNext")?.addEventListener("click", () => { goStage(stageIdx + 1); startStageAuto(); });
+  const playBtn = $("#stagePlay");
+  playBtn?.addEventListener("click", () => {
+    stageAuto = !stageAuto;
+    playBtn.textContent = stageAuto ? "❚❚" : "▶";
+    startStageAuto();
+  });
+
+  // Pointer drag / touch swipe
+  let down = false, startX = 0, moved = false;
+  stageVp.addEventListener("pointerdown", e => {
+    down = true; moved = false; startX = e.clientX; stageDragX = 0;
+    stageVp.classList.add("dragging");
+    clearInterval(stageTimer);
+  });
+  addEventListener("pointermove", e => {
+    if (!down) return;
+    stageDragX = e.clientX - startX;
+    if (Math.abs(stageDragX) > 6) moved = true;
+    layoutStage(stageDragX);
+  });
+  addEventListener("pointerup", () => {
+    if (!down) return;
+    down = false;
+    stageVp.classList.remove("dragging");
+    if (stageDragX < -55) goStage(stageIdx + 1);
+    else if (stageDragX > 55) goStage(stageIdx - 1);
+    else layoutStage(0);
+    stageDragX = 0;
+    startStageAuto();
+  });
+
+  stageTrack.addEventListener("click", e => {
+    if (moved) return;
+    const card = e.target.closest(".stage-card");
+    if (!card) return;
+    const idx = Number(card.dataset.sidx);
+    if (idx === stageIdx) openModal(stageItems[idx].id);
+    else { goStage(idx); startStageAuto(); }
+  });
+
+  stageVp.addEventListener("keydown", e => {
+    if (e.key === "ArrowLeft") { goStage(stageIdx - 1); startStageAuto(); }
+    if (e.key === "ArrowRight") { goStage(stageIdx + 1); startStageAuto(); }
   });
 }
