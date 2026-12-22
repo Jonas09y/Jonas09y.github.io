@@ -18,8 +18,8 @@
   --shadow: 0 20px 60px rgba(42, 37, 32, 0.10);
   --shadow-lg: 0 40px 100px rgba(42, 37, 32, 0.18);
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --serif: 'Instrument Serif', Georgia, serif;
-  --sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --serif: 'Bricolage Grotesque', system-ui, sans-serif;
+  --sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, monospace;
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -171,9 +171,26 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
   font-size: .8rem; font-weight: 500; color: var(--muted); box-shadow: 0 6px 20px rgba(42,37,32,.05); margin-bottom: 28px; }
 .dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 0 0 rgba(34,197,94,.6); animation: pulse 2s infinite; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 10px rgba(34,197,94,0); } 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0); } }
-.hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(3.2rem, 6.2vw, 5.7rem); line-height: .98; letter-spacing: -.02em; margin-bottom: 24px; }
-.hero h1 em { font-style: italic; color: var(--wine); font-weight: 400; position: relative; }
-.hero h1 em::after { content: ""; position: absolute; left: 0; right: 0; bottom: .08em; height: 2px; background: var(--gold); opacity: .65; border-radius: 2px; }
+.hero h1 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.8rem, 5.5vw, 4.9rem); line-height: 1.0; letter-spacing: -.04em; margin-bottom: 24px; }
+.hero h1 em { font-style: normal; color: var(--wine); font-weight: 700; position: relative; }
+/* Kinetic masked line-reveal on hero headline */
+.k-line { display: block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; }
+.k-inner { display: block; transform: translateY(112%); animation: kineticUp .85s var(--ease) forwards; }
+.k-line:nth-child(1) .k-inner { animation-delay: .06s; }
+.k-line:nth-child(2) .k-inner { animation-delay: .18s; }
+.k-line:nth-child(3) .k-inner { animation-delay: .30s; }
+@keyframes kineticUp { to { transform: translateY(0); } }
+@keyframes underlineIn { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+/* 3D perspective & interactive cursor spotlight on cards and hero */
+.hero-visual { perspective: 1200px; transform-style: preserve-3d; }
+.card, .svc, .proof-item, .featured { position: relative; }
+.card::before, .svc::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(201, 169, 110, .18), transparent 60%);
+  opacity: 0; transition: opacity .35s var(--ease);
+}
+.card:hover::before, .svc:hover::before { opacity: 1; }
+.btn.magnetic { transition: transform .2s var(--ease), background .3s, color .3s, box-shadow .3s; will-change: transform; }
 .lead { font-size: 1.08rem; color: var(--muted); max-width: 530px; margin-bottom: 34px; line-height: 1.65; }
 .hero-ctas { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 44px; }
 .hero-stats { display: flex; gap: 44px; padding-top: 28px; border-top: 1px solid var(--line); }
@@ -227,7 +244,7 @@ button { font: inherit; cursor: pointer; border: 0; background: none; color: inh
 .sec-head { text-align: center; max-width: 680px; margin: 0 auto 64px; }
 .label { display: inline-block; font-size: .75rem; font-weight: 700; letter-spacing: .26em; text-transform: uppercase; color: var(--wine); margin-bottom: 14px; }
 .section-dark .label, .label-light { color: var(--gold-light); }
-.sec-head h2, .cta h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.5rem, 4.6vw, 3.9rem); line-height: 1.06; letter-spacing: -.015em; margin-bottom: 16px; }
+.sec-head h2, .cta h2 { font-family: var(--serif); font-weight: 700; font-size: clamp(2.1rem, 4.1vw, 3.35rem); line-height: 1.06; letter-spacing: -.035em; margin-bottom: 16px; }
 .sec-head p { color: var(--muted); font-size: 1.05rem; }
 .section-dark .sec-head p { color: rgba(250,248,245,.65); }
 

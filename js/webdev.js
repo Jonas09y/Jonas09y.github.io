@@ -632,3 +632,50 @@ if (location.hash.startsWith("#preview-")) {
   const pid = location.hash.replace("#preview-", "");
   setTimeout(() => openModal(pid), 400);
 }
+
+// ===== Kinetic Interactive Effects (3D tilt, cursor spotlight, magnetic buttons) =====
+if (matchMedia("(pointer: fine)").matches) {
+  // 1. Cursor spotlight + subtle 3D tilt on project & service cards
+  document.addEventListener("mousemove", e => {
+    const card = e.target.closest(".card, .svc");
+    if (!card) return;
+    const r = card.getBoundingClientRect();
+    const x = e.clientX - r.left;
+    const y = e.clientY - r.top;
+    card.style.setProperty("--mx", x + "px");
+    card.style.setProperty("--my", y + "px");
+    if (card.classList.contains("card")) {
+      const rx = ((y / r.height) - 0.5) * -5;
+      const ry = ((x / r.width) - 0.5) * 5;
+      card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-6px)`;
+    }
+  });
+  document.addEventListener("mouseout", e => {
+    const card = e.target.closest(".card");
+    if (card && !card.contains(e.relatedTarget)) card.style.transform = "";
+  });
+
+  // 2. Hero visual subtle 3D parallax on mouse move
+  const heroVis = $(".hero-visual");
+  if (heroVis) {
+    heroVis.addEventListener("mousemove", e => {
+      const r = heroVis.getBoundingClientRect();
+      const dx = (e.clientX - r.left) / r.width - 0.5;
+      const dy = (e.clientY - r.top) / r.height - 0.5;
+      heroVis.style.transform = `rotateY(${(dx * 8).toFixed(2)}deg) rotateX(${(-dy * 6).toFixed(2)}deg)`;
+    });
+    heroVis.addEventListener("mouseleave", () => { heroVis.style.transform = ""; });
+  }
+
+  // 3. Magnetic pull on primary CTA buttons
+  $$(".btn-gold, .btn-live").forEach(btn => {
+    btn.classList.add("magnetic");
+    btn.addEventListener("mousemove", e => {
+      const r = btn.getBoundingClientRect();
+      const dx = (e.clientX - r.left - r.width / 2) * 0.22;
+      const dy = (e.clientY - r.top - r.height / 2) * 0.22;
+      btn.style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+    });
+    btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+  });
+}
